@@ -34,7 +34,11 @@ export type Appearance = {
   surface?: string;
   border?: string;
 };
-export type NotaryCardProps = { id: string; appearance?: Appearance };
+export type NotaryCardProps = {
+  id: string;
+  appearance?: Appearance;
+  frameOrigin?: string;
+};
 const names = [
   "approve",
   "approve_anyway",
@@ -70,6 +74,34 @@ function exact(value: Record<string, unknown>, keys: string[]) {
 }
 function validId(value: unknown): value is string {
   return typeof value === "string" && /^[A-Za-z0-9_-]{1,100}$/.test(value);
+}
+
+function originKind(value: unknown) {
+  if (typeof value !== "string") return;
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return;
+  }
+  // Require the exact serialized origin the browser will send with messages.
+  const { hostname, protocol } = url;
+  if (value !== url.origin || url.port === "0") return;
+  if (protocol !== "https:" && protocol !== "http:") return;
+  if (hostname === "0.0.0.0" || hostname === "[::]") return;
+  if (!hostname.startsWith("[")) {
+    const label = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+    if (hostname.length > 253 || hostname.split(".").some((part) => !label.test(part))) return;
+  }
+  if (
+    hostname === "localhost" ||
+    hostname.endsWith(".localhost") ||
+    /^127\.\d+\.\d+\.\d+$/.test(hostname) ||
+    hostname === "[::1]" ||
+    /^\[::ffff:7f[0-9a-f]{2}:[0-9a-f]{1,4}\]$/.test(hostname)
+  )
+    return "loopback";
+  if (protocol === "https:") return "network";
 }
 
 function luminance(color: string) {
@@ -119,8 +151,13 @@ export function safeAppearance(input: unknown): Required<Appearance> {
     radius: typeof r === "number" && Number.isInteger(r) && r >= 0 && r <= 16 ? r : 12,
   };
 }
-export function receiveInit(event: MessageEvent, parent: Window): Init | undefined {
-  if (event.origin !== HOST || event.source !== parent) return;
+export function receiveInit(
+  event: MessageEvent,
+  parent: Window,
+  hostOrigin = HOST,
+): Init | undefined {
+  if (!parent || event.source !== parent || event.origin !== hostOrigin || !originKind(hostOrigin))
+    return;
   const d: unknown = event.data;
   if (
     record(d) &&
@@ -137,8 +174,13 @@ export function receiveInit(event: MessageEvent, parent: Window): Init | undefin
       appearance: safeAppearance(d.appearance),
     };
 }
-export function receiveReply(event: MessageEvent, frame: Window | null): Reply | undefined {
-  if (!frame || event.origin !== FRAME || event.source !== frame) return;
+export function receiveReply(
+  event: MessageEvent,
+  frame: Window | null,
+  frameOrigin = FRAME,
+): Reply | undefined {
+  if (!frame || event.source !== frame || event.origin !== frameOrigin || !originKind(frameOrigin))
+    return;
   const d: unknown = event.data;
   if (!record(d) || d.version !== VERSION) return;
   if (
@@ -158,24 +200,40 @@ export function receiveReply(event: MessageEvent, frame: Window | null): Reply |
     return d as Reply;
 }
 
-export function NotaryCard({ id, appearance = {} }: NotaryCardProps) {
-  if (!validId(id)) throw new TypeError("Invalid NotaryCard options");
-  return <Embed key={id} id={id} appearance={safeAppearance(appearance)} />;
+export function NotaryCard({ id, appearance, frameOrigin = FRAME }: NotaryCardProps) {
+  // Never start a request before the browser can verify the embedding origin.
+  const [hostOrigin, setHostOrigin] = useState<string | null>(null);
+  useLayoutEffect(() => setHostOrigin(window.origin), []);
+
+  const target = originKind(frameOrigin);
+  if (!validId(id) || !target) throw new TypeError("Invalid NotaryCard options");
+  if (hostOrigin === null) return null;
+  const host = originKind(hostOrigin);
+  if (!host || hostOrigin === frameOrigin || (host === "network" && target === "loopback"))
+    throw new TypeError("Invalid NotaryCard origin pair");
+
+  return (
+    <Embed
+      key={frameOrigin + "/" + id}
+      id={id}
+      frameOrigin={frameOrigin}
+      appearance={safeAppearance(appearance)}
+    />
+  );
 }
-function Embed({ id, appearance }: Required<NotaryCardProps>) {
+function Embed({ id, appearance, frameOrigin }: Required<NotaryCardProps>) {
   const frame = useRef<HTMLIFrameElement>(null);
+  const loaded = useRef(false);
   const [height, setHeight] = useState(160);
   const init = () => {
-    if (window.location.origin !== HOST) return;
     frame.current?.contentWindow?.postMessage(
       { version: VERSION, type: "init", confirmationId: id, appearance } satisfies Init,
-      FRAME,
+      frameOrigin,
     );
   };
   useLayoutEffect(() => {
     const listener = (event: MessageEvent) => {
-      if (window.location.origin !== HOST) return;
-      const reply = receiveReply(event, frame.current?.contentWindow ?? null);
+      const reply = receiveReply(event, frame.current?.contentWindow ?? null, frameOrigin);
       if (reply?.type === "resize") setHeight(reply.height);
       if (reply?.type === "action")
         frame.current?.dispatchEvent(
@@ -184,16 +242,21 @@ function Embed({ id, appearance }: Required<NotaryCardProps>) {
     };
     window.addEventListener("message", listener);
     return () => window.removeEventListener("message", listener);
-  }, []);
-  useLayoutEffect(init, [id, appearance]);
+  }, [frameOrigin]);
+  useLayoutEffect(() => {
+    if (loaded.current) init();
+  }, [id, appearance, frameOrigin]);
   return (
     <iframe
       ref={frame}
-      onLoad={init}
+      onLoad={() => {
+        loaded.current = true;
+        init();
+      }}
       title="Notary"
       sandbox="allow-scripts allow-same-origin"
       referrerPolicy="no-referrer"
-      src={FRAME + "/frame.html"}
+      src={frameOrigin + "/frame.html"}
       style={{ display: "block", width: "100%", maxWidth: 520, border: 0, height }}
     />
   );

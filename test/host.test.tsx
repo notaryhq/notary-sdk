@@ -88,7 +88,7 @@ test("discards unsafe tokens but rejects invalid ids at both boundaries", () => 
     expect(receiveInit(message(HOST, { ...init, confirmationId: id }), peer)).toBeUndefined();
   }
 });
-test("renders an isolated frame without leaking props into its URL or DOM", () => {
+test("accepts every theme with its own contrast-safe defaults", () => {
   for (const [theme, colors] of Object.entries(palettes))
     expect(safeAppearance({ theme, ...colors, fontFamily: "Georgia", radius: 16 })).toMatchObject({
       theme,
@@ -97,12 +97,97 @@ test("renders an isolated frame without leaking props into its URL or DOM", () =
       fontFamily: "Georgia",
       radius: 16,
     });
-  const html = renderToStaticMarkup(
-    <NotaryCard id="sample_1" {...{ children: "injected", style: { display: "none" } }} />,
-  );
-  expect(html).toContain(FRAME + "/frame.html");
-  expect(html).toContain('sandbox="allow-scripts allow-same-origin"');
-  expect(html).not.toMatch(/sample_1|injected|display:none/);
+});
+test("SSR cannot initiate a frame request before the host origin is known", () => {
+  for (const frameOrigin of [
+    undefined,
+    FRAME,
+    "http://localhost:4200",
+    "http://[::1]:4200",
+    "https://frame.example:8443",
+  ]) {
+    expect(renderToStaticMarkup(<NotaryCard id="sample_1" frameOrigin={frameOrigin} />)).toBe("");
+  }
+});
+test("rejects invalid or noncanonical origins even when an event repeats the same string", () => {
+  for (const origin of [
+    "",
+    "null",
+    "*",
+    "https://*.example",
+    "https://frame.*.example",
+    "file:///frame",
+    "data:text/plain,hello",
+    "blob:https://frame.example/id",
+    "//frame.example",
+    "http://frame.example",
+    "http://192.168.1.1",
+    "http://localhost.example",
+    "http://127.0.0.1.example",
+    "http://127.1",
+    "http://0.0.0.0",
+    "https://[::]",
+    "https://user:pass@frame.example",
+    "https://@frame.example",
+    "https://frame.example/",
+    "https://frame.example/path",
+    "https://frame.example?",
+    "https://frame.example#",
+    " https://frame.example",
+    "https://frame.example\n",
+    "https://frame.example:443",
+    "https://frame.example:0",
+    "https://frame.example:65536",
+    "https://frame..example",
+    "https://-frame.example",
+    "https://frame.example\\",
+    "https://",
+    "malformed",
+    null,
+    42,
+    ["https://frame.example"],
+  ]) {
+    const frameOrigin = origin as string;
+    expect(() => renderToStaticMarkup(<NotaryCard id="test" frameOrigin={frameOrigin} />)).toThrow(
+      TypeError,
+    );
+    expect(receiveReply(message(frameOrigin, action), peer, frameOrigin)).toBeUndefined();
+    expect(receiveInit(message(frameOrigin, init), peer, frameOrigin)).toBeUndefined();
+  }
+});
+test("binds both receivers to the configured origin and window", () => {
+  const origin = "https://widget.example:8443";
+  for (const [read, data] of [
+    [receiveInit, init],
+    [receiveReply, resize],
+  ] as const) {
+    expect(read(message(origin, data), peer, origin)).toMatchObject(data);
+    expect(read(message(origin, data), {} as Window, origin)).toBeUndefined();
+    expect(read(message(origin, data), peer)).toBeUndefined();
+    expect(read(message(HOST, data), peer, origin)).toBeUndefined();
+    expect(read(message(FRAME, data), peer, origin)).toBeUndefined();
+  }
+  expect(receiveReply(message(origin, action), null, origin)).toBeUndefined();
+  for (const height of [43, 44, 4096, 4097]) {
+    const data = { ...resize, height };
+    expect(receiveReply(message(origin, data), peer, origin)).toEqual(
+      height === 44 || height === 4096 ? data : undefined,
+    );
+  }
+  for (const name of [
+    "approve",
+    "approve_anyway",
+    "edit",
+    "cancel",
+    "fix",
+    "retry",
+    "new_limits",
+    "passkey",
+    "export",
+  ]) {
+    const data = { ...action, name };
+    expect(receiveReply(message(origin, data), peer, origin)).toEqual(data);
+  }
 });
 test("keeps independent safe fields, including contrast-tested color variations", () => {
   for (const [theme, surface, border] of [
