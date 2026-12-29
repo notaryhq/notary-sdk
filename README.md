@@ -1,6 +1,13 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/notary-lockup-dark.svg">
+  <img src="docs/brand/notary-lockup.svg" alt="Notary">
+</picture>
+
 # @notary/sdk
 
 A React 19 host component for a separately served confirmation frame. This package contains only the host. **No production frame service is available.**
+
+See the [Notary brand assets and usage guide](docs/brand/README.md) for logo and icon files.
 
 ## Development
 
