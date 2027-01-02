@@ -1,0 +1,16 @@
+{
+  "name": "@notary/verifier",
+  "version": "0.0.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=24" },
+  "files": ["dist", "bin"],
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "bin": { "notary-verifier": "./bin/notary-verifier.mjs" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/conformance.mjs test/cli.mjs"
+  },
+  "devDependencies": { "typescript": "~5.9.3" }
+}
