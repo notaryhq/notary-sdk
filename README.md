@@ -64,3 +64,7 @@ Each `postMessage` uses an exact target origin and includes `version: "notary.el
 | Frame to host | `action` | An allowed `name` |
 
 Listen on the embedding container for the bubbling `notary-action` event. Its `detail` is just an action name (`approve`, `approve_anyway`, `edit`, `cancel`, `fix`, `retry`, `new_limits`, `passkey` or `export`). **Never use a browser message or event as proof of approval or authority to act.**
+
+## License
+
+The Notary SDK is licensed under the [Apache License 2.0](LICENSE).

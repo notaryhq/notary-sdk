@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 import { useLayoutEffect, useRef, useState } from "react";
 
 export const HOST = "http://127.0.0.1:4173";
