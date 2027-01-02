@@ -4,7 +4,10 @@
   "type": "module",
   "packageManager": "pnpm@12.29.0",
   "files": ["dist"],
-  "exports": { ".": { "types": "./dist/host.d.ts", "import": "./dist/host.js" } },
+  "exports": {
+    ".": { "types": "./dist/host.d.ts", "import": "./dist/host.js" },
+    "./client": { "types": "./dist/client/index.d.ts", "import": "./dist/client/index.js" }
+  },
   "scripts": {
     "build": "tsc && vite build",
     "typecheck": "tsc --noEmit",

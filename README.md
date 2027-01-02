@@ -64,3 +64,70 @@ Each `postMessage` uses an exact target origin and includes `version: "notary.el
 | Frame to host | `action` | An allowed `name` |
 
 Listen on the embedding container for the bubbling `notary-action` event. Its `detail` is just an action name (`approve`, `approve_anyway`, `edit`, `cancel`, `fix`, `retry`, `new_limits`, `passkey` or `export`). **Never use a browser message or event as proof of approval or authority to act.**
+
+## Server-side API client
+
+`@notary/sdk/client` wraps five API routes and has no runtime dependencies.
+Keep the API key in server configuration. This preview accepts synthetic
+`nt_test_` keys only. Use a trusted HTTPS base URL or HTTP on loopback.
+The client refuses redirects.
+
+Use Node.js 24 for the client and development. After installing dependencies,
+run both builds before packing the SDK. The root build emits the card host,
+and the explicit client build emits the server subpath.
+
+```sh
+pnpm build
+pnpm exec tsc -p src/client/tsconfig.json
+pnpm pack
+```
+
+```ts
+import { createClient } from "@notary/sdk/client";
+
+const client = createClient({
+  apiKey: process.env.NOTARY_API_KEY!,
+  baseUrl: "http://127.0.0.1:4100",
+});
+
+const notice = await client.openNoticeSession({ principal_id: "sample-principal" });
+```
+
+| Method | Route |
+| --- | --- |
+| `openNoticeSession` | `POST /v1/notices/session` |
+| `createMandate` | `POST /v1/mandates` |
+| `getReceipt` | `GET /v1/receipts/{id}` |
+| `check` | `POST /v1/checks` |
+| `requestConfirmation` | `POST /v1/confirmations` |
+
+Notice acknowledgment and confirmation taps happen on the card surface.
+Standing-mandate and evidence routes are unavailable in this preview.
+
+### Capture, retries, and check results
+
+- Include only relevant user turns. The client sends an empty turn list
+  unless `notice_ack_id` is a well-formed version 4 UUID. It redacts common
+  emails, phone numbers, street addresses, SSNs, and card-like values before
+  sending acknowledged turns. Names, obfuscated identifiers, and unusual
+  formats may survive. Treat redacted turns as sensitive.
+- Writes generate one idempotency key per call. For a caller-managed retry,
+  supply a UUID or ULID in `{ idempotencyKey }` and reuse it with the exact
+  same request. Calls other than `check` have a 10-second timeout and throw
+  `NotaryError` with a `status` and `code`. Status `0` means no HTTP status
+  was available.
+- `check` makes one attempt with a 300 ms default deadline. A timeout,
+  network failure, 429, or general 5xx yields a local `fail_open: true`,
+  `recorded: false` result. A malformed success, other 4xx, or
+  `kms_unavailable` throws. The timed-out server write may still complete.
+- The default check never requests an unsigned server advisory. Supply
+  `advisory_fallback: true` on a call to opt in. A returned server advisory
+  has `not_recorded: true`. A shadow decision, an advisory, and a local
+  fail-open result each grant zero approval.
+- `getFailOpenQueue()` returns a snapshot of the newest 1,000 fail-open
+  events and the count of older entries dropped. `onFailOpen` optionally
+  receives each event. The queue exists only in the client process.
+
+See the [local quickstart](examples/quickstart/README.md) to open a notice
+session, create a structured mandate, check a cart, and read the receipt
+against a synthetic loopback API.

@@ -1,0 +1,102 @@
+[
+  {
+    "name": "basic",
+    "cart": {
+      "stage": "cart",
+      "mandate_id": "cart-demo",
+      "authorization_id": "authorization-demo",
+      "merchant": {
+        "id": "merchant-demo",
+        "domain": "shop.example.test"
+      },
+      "items": [
+        {
+          "title": "Demo notebook",
+          "quantity": 2,
+          "unit_price_minor": 400
+        }
+      ],
+      "total_minor": 850,
+      "quoted_total": 850,
+      "shipping_minor": 50,
+      "currency": "USD",
+      "source_protocol": "notary",
+      "constraints": []
+    },
+    "cart_hash": "sha256:31953fbefc39fcca44b59c4f29f1904b1cd6ac0b200dcd7d64478078205eff3a"
+  },
+  {
+    "name": "utf8-and-attribute-order",
+    "cart": {
+      "stage": "cart",
+      "mandate_id": "cart-demo",
+      "authorization_id": "authorization-demo",
+      "merchant": {
+        "id": "merchant-demo",
+        "domain": "shop.example.test"
+      },
+      "items": [
+        {
+          "title": "Notebook – café",
+          "quantity": 1,
+          "unit_price_minor": 600,
+          "attributes": {
+            "λ": "l",
+            "🎨": "blue",
+            "墨": "black",
+            "paper": "uncoated",
+            "": "private use character"
+          }
+        }
+      ],
+      "total_minor": 629,
+      "quoted_total": 629,
+      "shipping_minor": 4,
+      "currency": "USD",
+      "source_protocol": "notary",
+      "constraints": [],
+      "fees_minor": 10,
+      "tax_minor": 15
+    },
+    "cart_hash": "sha256:7fb680a2cb69b9e5764bf27ac7142245175b0f7c7f2450765cfcf2101f5bb487"
+  },
+  {
+    "name": "budget",
+    "cart": {
+      "stage": "cart",
+      "mandate_id": "cart-demo",
+      "authorization_id": "authorization-demo",
+      "merchant": {
+        "id": "merchant-demo",
+        "domain": "shop.example.test"
+      },
+      "items": [
+        {
+          "title": "Demo notebook",
+          "quantity": 2,
+          "unit_price_minor": 400
+        }
+      ],
+      "total_minor": 850,
+      "quoted_total": 850,
+      "shipping_minor": 50,
+      "currency": "USD",
+      "source_protocol": "notary",
+      "constraints": [
+        {
+          "constraint_id": "budget-demo",
+          "type": "budget",
+          "params": {
+            "max_total_minor": 1000,
+            "currency": "USD",
+            "includes": [
+              "shipping",
+              "tax"
+            ]
+          }
+        }
+      ]
+    },
+    "cart_hash": "sha256:38f4a4ea9b3fd8c6d30b6d25df4d147648c07979b7b6658845660d65ac15da4a"
+  }
+]
