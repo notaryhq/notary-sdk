@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "../../dist/client",
+    "emitDeclarationOnly": false
+  },
+  "include": ["./*.ts"]
+}
