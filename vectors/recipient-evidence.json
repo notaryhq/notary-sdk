@@ -1,0 +1,1192 @@
+{
+  "genesis": {
+    "customer_id": "synthetic-recipient-vectors",
+    "principal": {
+      "id": "synthetic-owner"
+    },
+    "delegate": {
+      "id": "synthetic-delegate",
+      "agent_id": "synthetic-agent"
+    },
+    "canonical_ids": {
+      "agent_id": "synthetic-agent",
+      "merchant_id": "synthetic-merchant",
+      "sku_ids": []
+    },
+    "amount": {
+      "currency": "USD",
+      "quoted_minor": 2500
+    },
+    "no_turns_captured": true
+  },
+  "bundle": {
+    "genesis": {
+      "customer_id": "synthetic-recipient-vectors",
+      "principal_scoped_id": "synthetic-owner",
+      "agent_canon_id": "synthetic-agent",
+      "merchant_canon_id": "synthetic-merchant",
+      "receipt_id": "01MB5ZH9G0040G2081040G2081",
+      "sequence_no": 1,
+      "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "received_at": "2026-12-31T12:00:00.000Z",
+      "signing_key_id": "dev-recipient-vector-ledger",
+      "signing_alg": "EdDSA",
+      "payload_jcs": "{\"agent_canon_id\":\"synthetic-agent\",\"customer_id\":\"synthetic-recipient-vectors\",\"facts\":{\"amount\":{\"currency\":\"USD\",\"quoted_minor\":2500},\"canonical_ids\":{\"agent_id\":\"synthetic-agent\",\"merchant_id\":\"synthetic-merchant\",\"sku_ids\":[]},\"customer_id\":\"synthetic-recipient-vectors\",\"delegate\":{\"agent_id\":\"synthetic-agent\",\"id\":\"synthetic-delegate\"},\"no_turns_captured\":true,\"principal\":{\"id\":\"synthetic-owner\"},\"provenance\":{\"mandate\":\"agent_asserted\"},\"reducer_version\":1},\"merchant_canon_id\":\"synthetic-merchant\",\"prev_hash\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\"principal_scoped_id\":\"synthetic-owner\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"received_at\":\"2026-12-31T12:00:00.000Z\",\"schema_version\":\"1.0\",\"sequence_no\":1,\"signing_alg\":\"EdDSA\",\"signing_key_id\":\"dev-recipient-vector-ledger\"}",
+      "genesis_hash": "sha256:d96e0cfb49e8854c1fd76fc838376ed17c40b3c699e9fbb39ae2a7c9aa224e64",
+      "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWxlZGdlciJ9.2W4M-0nohUwf12_IODdu0XxAs8aZ6fuzmuKnyaoiTmQ.7yQYaJAAdQ6ZnzPp1p13DPkYzfMblybjAQnHIg7zJ2mVG4BBKE0Tq23IyTl1H-3JDQjgofi1choz_A4jD96cBw"
+    },
+    "events": [
+      {
+        "customer_id": "synthetic-recipient-vectors",
+        "receipt_id": "01MB5ZH9G0040G2081040G2081",
+        "event_id": "evt_01MB5ZH9G0081040G2081040G2",
+        "receipt_seq": 1,
+        "prev_event_hash": "sha256:d96e0cfb49e8854c1fd76fc838376ed17c40b3c699e9fbb39ae2a7c9aa224e64",
+        "event_type": "creation",
+        "received_at": "2026-12-31T12:00:00.000Z",
+        "payload_jcs": "{\"customer_id\":\"synthetic-recipient-vectors\",\"event_id\":\"evt_01MB5ZH9G0081040G2081040G2\",\"event_type\":\"creation\",\"facts\":{\"genesis_hash\":\"sha256:d96e0cfb49e8854c1fd76fc838376ed17c40b3c699e9fbb39ae2a7c9aa224e64\"},\"prev_event_hash\":\"sha256:d96e0cfb49e8854c1fd76fc838376ed17c40b3c699e9fbb39ae2a7c9aa224e64\",\"provenance\":\"notary_observed\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"receipt_seq\":1,\"received_at\":\"2026-12-31T12:00:00.000Z\",\"schema_version\":\"1.0\"}",
+        "event_hash": "sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759",
+        "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWxlZGdlciJ9.p-p5gKVnl2ytmGia4xrKN0LlLD7NwLfjE0KgfbVUR1k.5yjFzlfoqIQP9hkdHQX6vZQDPK-AzYBH0oR9AB_i2Z62T4GCWWk92p45L5uFbp43mC1yBq7-nCNDsIBsKsuHDg"
+      },
+      {
+        "customer_id": "synthetic-recipient-vectors",
+        "receipt_id": "01MB5ZH9G0040G2081040G2081",
+        "event_id": "evt_01MB5ZHAF80C1G60R30C1G60R3",
+        "receipt_seq": 2,
+        "prev_event_hash": "sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759",
+        "event_type": "outcome",
+        "received_at": "2026-12-31T12:00:01.000Z",
+        "payload_jcs": "{\"customer_id\":\"synthetic-recipient-vectors\",\"event_id\":\"evt_01MB5ZHAF80C1G60R30C1G60R3\",\"event_type\":\"outcome\",\"facts\":{\"amount_minor\":300,\"occurred_at\":\"2026-12-31T12:00:01.000Z\",\"outcome_id\":\"synthetic-refund-1\",\"rail_refs\":{\"charge_id\":\"ch_synthetic_order_1\",\"payment_intent_id\":\"pi_synthetic_order_1\"},\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"source\":\"stripe\",\"source_event_id\":\"evt_synthetic_refund\",\"trust\":\"rail_api_verified\",\"type\":\"partial_reversal\"},\"prev_event_hash\":\"sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759\",\"provenance\":\"rail_verified\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"receipt_seq\":2,\"received_at\":\"2026-12-31T12:00:01.000Z\",\"schema_version\":\"1.0\"}",
+        "event_hash": "sha256:380ca07b802efef01cdf4246ef076a7b7d5b51e8a1540c1f95780bdf57229a05",
+        "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWxlZGdlciJ9.OAyge4Au_vAc30JG7wdqe31bUeihVAwflXgL31cimgU.pwNjyroU0xdr6HeuHGNsRTgAbx3JunRI7xV654Di9qIiljomFLjddTG60p-ht74INVC1864FEIWIzaAZyAhzDg"
+      },
+      {
+        "customer_id": "synthetic-recipient-vectors",
+        "receipt_id": "01MB5ZH9G0040G2081040G2081",
+        "event_id": "evt_01MB5ZHBEG0G2081040G208104",
+        "receipt_seq": 3,
+        "prev_event_hash": "sha256:380ca07b802efef01cdf4246ef076a7b7d5b51e8a1540c1f95780bdf57229a05",
+        "event_type": "outcome",
+        "received_at": "2026-12-31T12:00:02.000Z",
+        "payload_jcs": "{\"customer_id\":\"synthetic-recipient-vectors\",\"event_id\":\"evt_01MB5ZHBEG0G2081040G208104\",\"event_type\":\"outcome\",\"facts\":{\"amount_minor\":2200,\"occurred_at\":\"2026-12-31T12:00:02.000Z\",\"outcome_id\":\"synthetic-dispute-1-open\",\"rail_refs\":{\"charge_id\":\"ch_synthetic_order_1\",\"payment_intent_id\":\"pi_synthetic_order_1\"},\"reason_code\":\"visa:10.4\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"representment\":\"pending\",\"source\":\"stripe\",\"source_event_id\":\"evt_synthetic_dispute_open\",\"trust\":\"rail_api_verified\",\"type\":\"contested\"},\"prev_event_hash\":\"sha256:380ca07b802efef01cdf4246ef076a7b7d5b51e8a1540c1f95780bdf57229a05\",\"provenance\":\"rail_verified\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"receipt_seq\":3,\"received_at\":\"2026-12-31T12:00:02.000Z\",\"schema_version\":\"1.0\"}",
+        "event_hash": "sha256:4f79008e8615a8fbdb9321ee5baea54260d8dce37f7d30877e2850b9598d3b93",
+        "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWxlZGdlciJ9.T3kAjoYVqPvbkyHuW66lQmDY3ON_fTCHfihQuVmNO5M.2wZ_bimNCEUt-Uiemz33b9BdySWqgjuNXI0iBciknqCug0t2R1azK1SVtwjp5QI9lgy-78hyd0d9M3GetCyrAA"
+      },
+      {
+        "customer_id": "synthetic-recipient-vectors",
+        "receipt_id": "01MB5ZH9G0040G2081040G2081",
+        "event_id": "evt_01MB5ZHCDR0M2GA1850M2GA185",
+        "receipt_seq": 4,
+        "prev_event_hash": "sha256:4f79008e8615a8fbdb9321ee5baea54260d8dce37f7d30877e2850b9598d3b93",
+        "event_type": "outcome",
+        "received_at": "2026-12-31T12:00:03.000Z",
+        "payload_jcs": "{\"customer_id\":\"synthetic-recipient-vectors\",\"event_id\":\"evt_01MB5ZHCDR0M2GA1850M2GA185\",\"event_type\":\"outcome\",\"facts\":{\"amount_minor\":2200,\"occurred_at\":\"2026-12-31T12:00:03.000Z\",\"outcome_id\":\"synthetic-dispute-1-close\",\"rail_refs\":{\"charge_id\":\"ch_synthetic_order_1\",\"payment_intent_id\":\"pi_synthetic_order_1\"},\"reason_code\":\"visa:10.4\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"representment\":\"lost\",\"source\":\"stripe\",\"source_event_id\":\"evt_synthetic_dispute_close\",\"trust\":\"rail_api_verified\",\"type\":\"resolved_for_buyer\"},\"prev_event_hash\":\"sha256:4f79008e8615a8fbdb9321ee5baea54260d8dce37f7d30877e2850b9598d3b93\",\"provenance\":\"rail_verified\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"receipt_seq\":4,\"received_at\":\"2026-12-31T12:00:03.000Z\",\"schema_version\":\"1.0\"}",
+        "event_hash": "sha256:38fc4b2f0d4df7468826410f4c1ca76c95d36060645670ef303d302a296deab8",
+        "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWxlZGdlciJ9.OPxLLw1N90aIJkEPTBynbJXTYGBkVnDvMD0wKilt6rg.kcaZxjTjnirbhjRcpePnSXtypIW2u4ju97_WyOsIOK4J3ffLkOlYV2SZLm_HaJSBTujtOUFHbRwuvlszj_sKDg"
+      }
+    ],
+    "projection": {
+      "amount": {
+        "currency": "USD",
+        "quoted_minor": 2500
+      },
+      "canonical_ids": {
+        "agent_id": "synthetic-agent",
+        "merchant_id": "synthetic-merchant",
+        "sku_ids": []
+      },
+      "customer_id": "synthetic-recipient-vectors",
+      "delegate": {
+        "agent_id": "synthetic-agent",
+        "id": "synthetic-delegate"
+      },
+      "no_turns_captured": true,
+      "principal": {
+        "id": "synthetic-owner"
+      },
+      "provenance": {
+        "mandate": "agent_asserted",
+        "evt_01MB5ZH9G0081040G2081040G2": "notary_observed",
+        "evt_01MB5ZHAF80C1G60R30C1G60R3": "rail_verified",
+        "evt_01MB5ZHBEG0G2081040G208104": "rail_verified",
+        "evt_01MB5ZHCDR0M2GA1850M2GA185": "rail_verified"
+      },
+      "reducer_version": 1,
+      "receipt_id": "01MB5ZH9G0040G2081040G2081",
+      "sequence_no": 1,
+      "genesis_hash": "sha256:d96e0cfb49e8854c1fd76fc838376ed17c40b3c699e9fbb39ae2a7c9aa224e64",
+      "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "schema_version": "1.0",
+      "created_at": "2026-12-31T12:00:00.000Z",
+      "received_at": "2026-12-31T12:00:00.000Z",
+      "rail_refs": {},
+      "confirmations": [],
+      "assurance": {
+        "level": "L0"
+      },
+      "assurance_flags": [],
+      "attempts": [],
+      "events": [
+        {
+          "event_hash": "sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759",
+          "event_id": "evt_01MB5ZH9G0081040G2081040G2",
+          "event_type": "creation",
+          "payload_jcs": "{\"customer_id\":\"synthetic-recipient-vectors\",\"event_id\":\"evt_01MB5ZH9G0081040G2081040G2\",\"event_type\":\"creation\",\"facts\":{\"genesis_hash\":\"sha256:d96e0cfb49e8854c1fd76fc838376ed17c40b3c699e9fbb39ae2a7c9aa224e64\"},\"prev_event_hash\":\"sha256:d96e0cfb49e8854c1fd76fc838376ed17c40b3c699e9fbb39ae2a7c9aa224e64\",\"provenance\":\"notary_observed\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"receipt_seq\":1,\"received_at\":\"2026-12-31T12:00:00.000Z\",\"schema_version\":\"1.0\"}",
+          "prev_event_hash": "sha256:d96e0cfb49e8854c1fd76fc838376ed17c40b3c699e9fbb39ae2a7c9aa224e64",
+          "receipt_id": "01MB5ZH9G0040G2081040G2081",
+          "receipt_seq": 1,
+          "received_at": "2026-12-31T12:00:00.000Z",
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWxlZGdlciJ9.p-p5gKVnl2ytmGia4xrKN0LlLD7NwLfjE0KgfbVUR1k.5yjFzlfoqIQP9hkdHQX6vZQDPK-AzYBH0oR9AB_i2Z62T4GCWWk92p45L5uFbp43mC1yBq7-nCNDsIBsKsuHDg"
+        },
+        {
+          "event_hash": "sha256:380ca07b802efef01cdf4246ef076a7b7d5b51e8a1540c1f95780bdf57229a05",
+          "event_id": "evt_01MB5ZHAF80C1G60R30C1G60R3",
+          "event_type": "outcome",
+          "payload_jcs": "{\"customer_id\":\"synthetic-recipient-vectors\",\"event_id\":\"evt_01MB5ZHAF80C1G60R30C1G60R3\",\"event_type\":\"outcome\",\"facts\":{\"amount_minor\":300,\"occurred_at\":\"2026-12-31T12:00:01.000Z\",\"outcome_id\":\"synthetic-refund-1\",\"rail_refs\":{\"charge_id\":\"ch_synthetic_order_1\",\"payment_intent_id\":\"pi_synthetic_order_1\"},\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"source\":\"stripe\",\"source_event_id\":\"evt_synthetic_refund\",\"trust\":\"rail_api_verified\",\"type\":\"partial_reversal\"},\"prev_event_hash\":\"sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759\",\"provenance\":\"rail_verified\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"receipt_seq\":2,\"received_at\":\"2026-12-31T12:00:01.000Z\",\"schema_version\":\"1.0\"}",
+          "prev_event_hash": "sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759",
+          "receipt_id": "01MB5ZH9G0040G2081040G2081",
+          "receipt_seq": 2,
+          "received_at": "2026-12-31T12:00:01.000Z",
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWxlZGdlciJ9.OAyge4Au_vAc30JG7wdqe31bUeihVAwflXgL31cimgU.pwNjyroU0xdr6HeuHGNsRTgAbx3JunRI7xV654Di9qIiljomFLjddTG60p-ht74INVC1864FEIWIzaAZyAhzDg"
+        },
+        {
+          "event_hash": "sha256:4f79008e8615a8fbdb9321ee5baea54260d8dce37f7d30877e2850b9598d3b93",
+          "event_id": "evt_01MB5ZHBEG0G2081040G208104",
+          "event_type": "outcome",
+          "payload_jcs": "{\"customer_id\":\"synthetic-recipient-vectors\",\"event_id\":\"evt_01MB5ZHBEG0G2081040G208104\",\"event_type\":\"outcome\",\"facts\":{\"amount_minor\":2200,\"occurred_at\":\"2026-12-31T12:00:02.000Z\",\"outcome_id\":\"synthetic-dispute-1-open\",\"rail_refs\":{\"charge_id\":\"ch_synthetic_order_1\",\"payment_intent_id\":\"pi_synthetic_order_1\"},\"reason_code\":\"visa:10.4\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"representment\":\"pending\",\"source\":\"stripe\",\"source_event_id\":\"evt_synthetic_dispute_open\",\"trust\":\"rail_api_verified\",\"type\":\"contested\"},\"prev_event_hash\":\"sha256:380ca07b802efef01cdf4246ef076a7b7d5b51e8a1540c1f95780bdf57229a05\",\"provenance\":\"rail_verified\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"receipt_seq\":3,\"received_at\":\"2026-12-31T12:00:02.000Z\",\"schema_version\":\"1.0\"}",
+          "prev_event_hash": "sha256:380ca07b802efef01cdf4246ef076a7b7d5b51e8a1540c1f95780bdf57229a05",
+          "receipt_id": "01MB5ZH9G0040G2081040G2081",
+          "receipt_seq": 3,
+          "received_at": "2026-12-31T12:00:02.000Z",
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWxlZGdlciJ9.T3kAjoYVqPvbkyHuW66lQmDY3ON_fTCHfihQuVmNO5M.2wZ_bimNCEUt-Uiemz33b9BdySWqgjuNXI0iBciknqCug0t2R1azK1SVtwjp5QI9lgy-78hyd0d9M3GetCyrAA"
+        },
+        {
+          "event_hash": "sha256:38fc4b2f0d4df7468826410f4c1ca76c95d36060645670ef303d302a296deab8",
+          "event_id": "evt_01MB5ZHCDR0M2GA1850M2GA185",
+          "event_type": "outcome",
+          "payload_jcs": "{\"customer_id\":\"synthetic-recipient-vectors\",\"event_id\":\"evt_01MB5ZHCDR0M2GA1850M2GA185\",\"event_type\":\"outcome\",\"facts\":{\"amount_minor\":2200,\"occurred_at\":\"2026-12-31T12:00:03.000Z\",\"outcome_id\":\"synthetic-dispute-1-close\",\"rail_refs\":{\"charge_id\":\"ch_synthetic_order_1\",\"payment_intent_id\":\"pi_synthetic_order_1\"},\"reason_code\":\"visa:10.4\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"representment\":\"lost\",\"source\":\"stripe\",\"source_event_id\":\"evt_synthetic_dispute_close\",\"trust\":\"rail_api_verified\",\"type\":\"resolved_for_buyer\"},\"prev_event_hash\":\"sha256:4f79008e8615a8fbdb9321ee5baea54260d8dce37f7d30877e2850b9598d3b93\",\"provenance\":\"rail_verified\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"receipt_seq\":4,\"received_at\":\"2026-12-31T12:00:03.000Z\",\"schema_version\":\"1.0\"}",
+          "prev_event_hash": "sha256:4f79008e8615a8fbdb9321ee5baea54260d8dce37f7d30877e2850b9598d3b93",
+          "receipt_id": "01MB5ZH9G0040G2081040G2081",
+          "receipt_seq": 4,
+          "received_at": "2026-12-31T12:00:03.000Z",
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWxlZGdlciJ9.OPxLLw1N90aIJkEPTBynbJXTYGBkVnDvMD0wKilt6rg.kcaZxjTjnirbhjRcpePnSXtypIW2u4ju97_WyOsIOK4J3ffLkOlYV2SZLm_HaJSBTujtOUFHbRwuvlszj_sKDg"
+        }
+      ],
+      "signature": {
+        "alg": "EdDSA",
+        "key_id": "dev-recipient-vector-ledger",
+        "value": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWxlZGdlciJ9.2W4M-0nohUwf12_IODdu0XxAs8aZ6fuzmuKnyaoiTmQ.7yQYaJAAdQ6ZnzPp1p13DPkYzfMblybjAQnHIg7zJ2mVG4BBKE0Tq23IyTl1H-3JDQjgofi1choz_A4jD96cBw"
+      },
+      "head_event_hash": "sha256:38fc4b2f0d4df7468826410f4c1ca76c95d36060645670ef303d302a296deab8"
+    },
+    "manifest": {
+      "receipt_id": "01MB5ZH9G0040G2081040G2081",
+      "customer_id": "synthetic-recipient-vectors",
+      "sequence_no": 1,
+      "recipient": "local-synthetic-review",
+      "issued_at": "2026-12-31T12:00:04.000Z",
+      "event_count": 4,
+      "head_event_hash": "sha256:38fc4b2f0d4df7468826410f4c1ca76c95d36060645670ef303d302a296deab8",
+      "omissions": [
+        "sealed_turns"
+      ],
+      "proofs": [],
+      "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWxlZGdlciJ9.-00xxvuOmMlTebIrCXPw9JsDTlVvvALazD78AcNt_w8.JSYv9jJij2mdHHdnrKCPA3r6oA2meZ5MnDC-OO9XFavixbF064jLsQlu7C7TEv5VNx8O4YI01B3dTswxFNfXDQ"
+    }
+  },
+  "trust": {
+    "keys": [
+      {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "a3NKjv8kb-c0s41ARsFI7uXwT-h7OgpCOVWneVbeBms",
+        "kid": "dev-recipient-vector-ledger",
+        "alg": "EdDSA"
+      }
+    ],
+    "expected_customer_id": "synthetic-recipient-vectors",
+    "expected_recipient": "local-synthetic-review",
+    "expected_head": "sha256:38fc4b2f0d4df7468826410f4c1ca76c95d36060645670ef303d302a296deab8"
+  },
+  "outcomes": [
+    {
+      "input": {
+        "event_type": "outcome",
+        "provenance": "rail_verified",
+        "facts": {
+          "receipt_id": "01MB5ZH9G0040G2081040G2081",
+          "source": "stripe",
+          "trust": "rail_api_verified",
+          "rail_refs": {
+            "charge_id": "ch_synthetic_order_1",
+            "payment_intent_id": "pi_synthetic_order_1"
+          },
+          "occurred_at": "2026-12-31T12:00:01.000Z",
+          "type": "partial_reversal",
+          "outcome_id": "synthetic-refund-1",
+          "source_event_id": "evt_synthetic_refund",
+          "amount_minor": 300
+        }
+      },
+      "payload_jcs": "{\"customer_id\":\"synthetic-recipient-vectors\",\"event_id\":\"evt_01MB5ZHAF80C1G60R30C1G60R3\",\"event_type\":\"outcome\",\"facts\":{\"amount_minor\":300,\"occurred_at\":\"2026-12-31T12:00:01.000Z\",\"outcome_id\":\"synthetic-refund-1\",\"rail_refs\":{\"charge_id\":\"ch_synthetic_order_1\",\"payment_intent_id\":\"pi_synthetic_order_1\"},\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"source\":\"stripe\",\"source_event_id\":\"evt_synthetic_refund\",\"trust\":\"rail_api_verified\",\"type\":\"partial_reversal\"},\"prev_event_hash\":\"sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759\",\"provenance\":\"rail_verified\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"receipt_seq\":2,\"received_at\":\"2026-12-31T12:00:01.000Z\",\"schema_version\":\"1.0\"}",
+      "event_hash": "sha256:380ca07b802efef01cdf4246ef076a7b7d5b51e8a1540c1f95780bdf57229a05",
+      "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWxlZGdlciJ9.OAyge4Au_vAc30JG7wdqe31bUeihVAwflXgL31cimgU.pwNjyroU0xdr6HeuHGNsRTgAbx3JunRI7xV654Di9qIiljomFLjddTG60p-ht74INVC1864FEIWIzaAZyAhzDg",
+      "negative": {
+        "event_index": 1,
+        "tampered_payload_jcs": "{\"customer_id\":\"synthetic-recipient-vectors\",\"event_id\":\"evt_01MB5ZHAF80C1G60R30C1G60R3\",\"event_type\":\"outcome\",\"facts\":{\"amount_minor\":301,\"occurred_at\":\"2026-12-31T12:00:01.000Z\",\"outcome_id\":\"synthetic-refund-1\",\"rail_refs\":{\"charge_id\":\"ch_synthetic_order_1\",\"payment_intent_id\":\"pi_synthetic_order_1\"},\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"source\":\"stripe\",\"source_event_id\":\"evt_synthetic_refund\",\"trust\":\"rail_api_verified\",\"type\":\"partial_reversal\"},\"prev_event_hash\":\"sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759\",\"provenance\":\"rail_verified\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"receipt_seq\":2,\"received_at\":\"2026-12-31T12:00:01.000Z\",\"schema_version\":\"1.0\"}",
+        "verifies": false
+      }
+    },
+    {
+      "input": {
+        "event_type": "outcome",
+        "provenance": "rail_verified",
+        "facts": {
+          "receipt_id": "01MB5ZH9G0040G2081040G2081",
+          "source": "stripe",
+          "trust": "rail_api_verified",
+          "rail_refs": {
+            "charge_id": "ch_synthetic_order_1",
+            "payment_intent_id": "pi_synthetic_order_1"
+          },
+          "occurred_at": "2026-12-31T12:00:02.000Z",
+          "type": "contested",
+          "outcome_id": "synthetic-dispute-1-open",
+          "source_event_id": "evt_synthetic_dispute_open",
+          "amount_minor": 2200,
+          "reason_code": "visa:10.4",
+          "representment": "pending"
+        }
+      },
+      "payload_jcs": "{\"customer_id\":\"synthetic-recipient-vectors\",\"event_id\":\"evt_01MB5ZHBEG0G2081040G208104\",\"event_type\":\"outcome\",\"facts\":{\"amount_minor\":2200,\"occurred_at\":\"2026-12-31T12:00:02.000Z\",\"outcome_id\":\"synthetic-dispute-1-open\",\"rail_refs\":{\"charge_id\":\"ch_synthetic_order_1\",\"payment_intent_id\":\"pi_synthetic_order_1\"},\"reason_code\":\"visa:10.4\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"representment\":\"pending\",\"source\":\"stripe\",\"source_event_id\":\"evt_synthetic_dispute_open\",\"trust\":\"rail_api_verified\",\"type\":\"contested\"},\"prev_event_hash\":\"sha256:380ca07b802efef01cdf4246ef076a7b7d5b51e8a1540c1f95780bdf57229a05\",\"provenance\":\"rail_verified\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"receipt_seq\":3,\"received_at\":\"2026-12-31T12:00:02.000Z\",\"schema_version\":\"1.0\"}",
+      "event_hash": "sha256:4f79008e8615a8fbdb9321ee5baea54260d8dce37f7d30877e2850b9598d3b93",
+      "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWxlZGdlciJ9.T3kAjoYVqPvbkyHuW66lQmDY3ON_fTCHfihQuVmNO5M.2wZ_bimNCEUt-Uiemz33b9BdySWqgjuNXI0iBciknqCug0t2R1azK1SVtwjp5QI9lgy-78hyd0d9M3GetCyrAA",
+      "negative": {
+        "event_index": 2,
+        "tampered_payload_jcs": "{\"customer_id\":\"synthetic-recipient-vectors\",\"event_id\":\"evt_01MB5ZHBEG0G2081040G208104\",\"event_type\":\"outcome\",\"facts\":{\"amount_minor\":2201,\"occurred_at\":\"2026-12-31T12:00:02.000Z\",\"outcome_id\":\"synthetic-dispute-1-open\",\"rail_refs\":{\"charge_id\":\"ch_synthetic_order_1\",\"payment_intent_id\":\"pi_synthetic_order_1\"},\"reason_code\":\"visa:10.4\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"representment\":\"pending\",\"source\":\"stripe\",\"source_event_id\":\"evt_synthetic_dispute_open\",\"trust\":\"rail_api_verified\",\"type\":\"contested\"},\"prev_event_hash\":\"sha256:380ca07b802efef01cdf4246ef076a7b7d5b51e8a1540c1f95780bdf57229a05\",\"provenance\":\"rail_verified\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"receipt_seq\":3,\"received_at\":\"2026-12-31T12:00:02.000Z\",\"schema_version\":\"1.0\"}",
+        "verifies": false
+      }
+    },
+    {
+      "input": {
+        "event_type": "outcome",
+        "provenance": "rail_verified",
+        "facts": {
+          "receipt_id": "01MB5ZH9G0040G2081040G2081",
+          "source": "stripe",
+          "trust": "rail_api_verified",
+          "rail_refs": {
+            "charge_id": "ch_synthetic_order_1",
+            "payment_intent_id": "pi_synthetic_order_1"
+          },
+          "occurred_at": "2026-12-31T12:00:03.000Z",
+          "type": "resolved_for_buyer",
+          "outcome_id": "synthetic-dispute-1-close",
+          "source_event_id": "evt_synthetic_dispute_close",
+          "amount_minor": 2200,
+          "reason_code": "visa:10.4",
+          "representment": "lost"
+        }
+      },
+      "payload_jcs": "{\"customer_id\":\"synthetic-recipient-vectors\",\"event_id\":\"evt_01MB5ZHCDR0M2GA1850M2GA185\",\"event_type\":\"outcome\",\"facts\":{\"amount_minor\":2200,\"occurred_at\":\"2026-12-31T12:00:03.000Z\",\"outcome_id\":\"synthetic-dispute-1-close\",\"rail_refs\":{\"charge_id\":\"ch_synthetic_order_1\",\"payment_intent_id\":\"pi_synthetic_order_1\"},\"reason_code\":\"visa:10.4\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"representment\":\"lost\",\"source\":\"stripe\",\"source_event_id\":\"evt_synthetic_dispute_close\",\"trust\":\"rail_api_verified\",\"type\":\"resolved_for_buyer\"},\"prev_event_hash\":\"sha256:4f79008e8615a8fbdb9321ee5baea54260d8dce37f7d30877e2850b9598d3b93\",\"provenance\":\"rail_verified\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"receipt_seq\":4,\"received_at\":\"2026-12-31T12:00:03.000Z\",\"schema_version\":\"1.0\"}",
+      "event_hash": "sha256:38fc4b2f0d4df7468826410f4c1ca76c95d36060645670ef303d302a296deab8",
+      "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWxlZGdlciJ9.OPxLLw1N90aIJkEPTBynbJXTYGBkVnDvMD0wKilt6rg.kcaZxjTjnirbhjRcpePnSXtypIW2u4ju97_WyOsIOK4J3ffLkOlYV2SZLm_HaJSBTujtOUFHbRwuvlszj_sKDg",
+      "negative": {
+        "event_index": 3,
+        "tampered_payload_jcs": "{\"customer_id\":\"synthetic-recipient-vectors\",\"event_id\":\"evt_01MB5ZHCDR0M2GA1850M2GA185\",\"event_type\":\"outcome\",\"facts\":{\"amount_minor\":2201,\"occurred_at\":\"2026-12-31T12:00:03.000Z\",\"outcome_id\":\"synthetic-dispute-1-close\",\"rail_refs\":{\"charge_id\":\"ch_synthetic_order_1\",\"payment_intent_id\":\"pi_synthetic_order_1\"},\"reason_code\":\"visa:10.4\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"representment\":\"lost\",\"source\":\"stripe\",\"source_event_id\":\"evt_synthetic_dispute_close\",\"trust\":\"rail_api_verified\",\"type\":\"resolved_for_buyer\"},\"prev_event_hash\":\"sha256:4f79008e8615a8fbdb9321ee5baea54260d8dce37f7d30877e2850b9598d3b93\",\"provenance\":\"rail_verified\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"receipt_seq\":4,\"received_at\":\"2026-12-31T12:00:03.000Z\",\"schema_version\":\"1.0\"}",
+        "verifies": false
+      }
+    }
+  ],
+  "evidenceKeys": {
+    "keys": [
+      {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "7WpHo52oabVEYVXkCy2T8ePwFnviZzK656PvnY46P9M",
+        "kid": "dev-recipient-vector-evidence",
+        "alg": "EdDSA"
+      }
+    ]
+  },
+  "recipients": [
+    {
+      "shape": "current",
+      "authorization": {
+        "case_id": "case-synthetic-dispute-1",
+        "role": "merchant",
+        "recipient_id": "synthetic-merchant",
+        "customer_id": "synthetic-recipient-vectors",
+        "receipt_id": "01MB5ZH9G0040G2081040G2081",
+        "single_merchant_scope": true
+      },
+      "request": {
+        "case_id": "case-synthetic-dispute-1",
+        "role": "merchant",
+        "reason_code": "visa:10.4",
+        "evidence_id": "synthetic-evidence-merchant",
+        "issued_at": "2026-12-31T12:00:05.000Z"
+      },
+      "envelope_jcs": "{\"case_id\":\"case-synthetic-dispute-1\",\"content\":{\"context\":{\"case_id\":\"case-synthetic-dispute-1\",\"reason_code\":\"visa:10.4\",\"recipient\":\"merchant\"},\"fields\":{\"agent_id\":{\"provenance\":\"agent_asserted\",\"source_event_hash\":\"sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759\",\"value\":\"synthetic-agent\"},\"assurance\":{\"provenance\":\"notary_observed\",\"source_event_hash\":\"sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759\",\"value\":{\"level\":\"L0\"}},\"cart_total\":{\"status\":\"missing\"},\"confirmations\":{\"status\":\"missing\"},\"constraint_results\":{\"status\":\"missing\"},\"delivery_proof\":{\"status\":\"missing\"},\"items\":{\"status\":\"missing\"},\"later_withdrawals\":[],\"match\":{\"status\":\"missing\"},\"outcomes\":[{\"provenance\":\"rail_api_verified\",\"source_event_hash\":\"sha256:380ca07b802efef01cdf4246ef076a7b7d5b51e8a1540c1f95780bdf57229a05\",\"value\":{\"amount_minor\":300,\"occurred_at\":\"2026-12-31T12:00:01.000Z\",\"rail_refs\":{\"charge_id\":\"ch_synthetic_order_1\",\"payment_intent_id\":\"pi_synthetic_order_1\"},\"reported_by\":\"stripe\",\"source\":\"stripe\",\"type\":\"partial_reversal\"}},{\"provenance\":\"rail_api_verified\",\"source_event_hash\":\"sha256:4f79008e8615a8fbdb9321ee5baea54260d8dce37f7d30877e2850b9598d3b93\",\"value\":{\"amount_minor\":2200,\"occurred_at\":\"2026-12-31T12:00:02.000Z\",\"rail_refs\":{\"charge_id\":\"ch_synthetic_order_1\",\"payment_intent_id\":\"pi_synthetic_order_1\"},\"reported_by\":\"stripe\",\"representment\":\"pending\",\"source\":\"stripe\",\"type\":\"dispute_opened\"}},{\"provenance\":\"rail_api_verified\",\"source_event_hash\":\"sha256:38fc4b2f0d4df7468826410f4c1ca76c95d36060645670ef303d302a296deab8\",\"value\":{\"amount_minor\":2200,\"occurred_at\":\"2026-12-31T12:00:03.000Z\",\"rail_refs\":{\"charge_id\":\"ch_synthetic_order_1\",\"payment_intent_id\":\"pi_synthetic_order_1\"},\"reported_by\":\"stripe\",\"representment\":\"lost\",\"source\":\"stripe\",\"type\":\"resolved_for_buyer\"}}],\"rail_references\":{\"status\":\"missing\"},\"recommendation\":{\"provenance\":\"notary_observed\",\"source_event_hash\":\"sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759\",\"value\":\"Weak evidence — recommend accept dispute\"}},\"mapping\":\"mapped\",\"mapping_version\":\"map-v1\",\"network\":{\"agent_id\":{\"provenance\":\"agent_asserted\",\"source_event_hash\":\"sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759\",\"value\":\"synthetic-agent\"},\"assurance\":{\"provenance\":\"notary_observed\",\"source_event_hash\":\"sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759\",\"value\":{\"level\":\"L0\"}},\"ce_3_0\":{\"assessment\":\"not_assessed\",\"device\":{\"status\":\"merchant_supplied\"},\"ip\":{\"status\":\"merchant_supplied\"},\"payment_token_linkage\":{\"status\":\"merchant_supplied\"},\"prior_undisputed_transactions\":{\"status\":\"merchant_supplied\"}},\"confirmation\":{\"status\":\"missing\"}},\"sealed_turn_attestation\":{\"status\":\"missing\"},\"visa_4_1_23\":{\"available_120_days\":{\"status\":\"missing\"},\"cancellation_terms\":{\"status\":\"missing\"},\"cardholder_accessible_order_confirmation\":{\"status\":\"missing\"},\"confirmation_provider\":{\"status\":\"missing\"},\"goods_or_services\":{\"status\":\"missing\"},\"merchant_contact\":{\"status\":\"missing\"},\"refund_terms\":{\"status\":\"missing\"},\"repeated_purchase_terms\":{\"status\":\"missing\"},\"total_and_currency\":{\"status\":\"missing\"}}},\"customer_id\":\"synthetic-recipient-vectors\",\"domain\":\"notary.v1.evidence\",\"evidence_id\":\"synthetic-evidence-merchant\",\"head_event_hash\":\"sha256:38fc4b2f0d4df7468826410f4c1ca76c95d36060645670ef303d302a296deab8\",\"issued_at\":\"2026-12-31T12:00:05.000Z\",\"mapping_version\":\"map-v1\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"recipient_id\":\"synthetic-merchant\",\"role\":\"merchant\"}",
+      "signing_input": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.3pvidY98PicUAwPBefy55P_7mbwy9Jtn3L29dVLxqWE",
+      "evidence": {
+        "envelope": {
+          "domain": "notary.v1.evidence",
+          "evidence_id": "synthetic-evidence-merchant",
+          "customer_id": "synthetic-recipient-vectors",
+          "receipt_id": "01MB5ZH9G0040G2081040G2081",
+          "case_id": "case-synthetic-dispute-1",
+          "recipient_id": "synthetic-merchant",
+          "role": "merchant",
+          "head_event_hash": "sha256:38fc4b2f0d4df7468826410f4c1ca76c95d36060645670ef303d302a296deab8",
+          "mapping_version": "map-v1",
+          "issued_at": "2026-12-31T12:00:05.000Z",
+          "content": {
+            "context": {
+              "recipient": "merchant",
+              "case_id": "case-synthetic-dispute-1",
+              "reason_code": "visa:10.4"
+            },
+            "mapping_version": "map-v1",
+            "mapping": "mapped",
+            "fields": {
+              "assurance": {
+                "value": {
+                  "level": "L0"
+                },
+                "provenance": "notary_observed",
+                "source_event_hash": "sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759"
+              },
+              "confirmations": {
+                "status": "missing"
+              },
+              "later_withdrawals": [],
+              "agent_id": {
+                "value": "synthetic-agent",
+                "provenance": "agent_asserted",
+                "source_event_hash": "sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759"
+              },
+              "items": {
+                "status": "missing"
+              },
+              "cart_total": {
+                "status": "missing"
+              },
+              "rail_references": {
+                "status": "missing"
+              },
+              "delivery_proof": {
+                "status": "missing"
+              },
+              "outcomes": [
+                {
+                  "value": {
+                    "type": "partial_reversal",
+                    "source": "stripe",
+                    "reported_by": "stripe",
+                    "occurred_at": "2026-12-31T12:00:01.000Z",
+                    "amount_minor": 300,
+                    "rail_refs": {
+                      "payment_intent_id": "pi_synthetic_order_1",
+                      "charge_id": "ch_synthetic_order_1"
+                    }
+                  },
+                  "provenance": "rail_api_verified",
+                  "source_event_hash": "sha256:380ca07b802efef01cdf4246ef076a7b7d5b51e8a1540c1f95780bdf57229a05"
+                },
+                {
+                  "value": {
+                    "type": "dispute_opened",
+                    "source": "stripe",
+                    "reported_by": "stripe",
+                    "occurred_at": "2026-12-31T12:00:02.000Z",
+                    "amount_minor": 2200,
+                    "rail_refs": {
+                      "payment_intent_id": "pi_synthetic_order_1",
+                      "charge_id": "ch_synthetic_order_1"
+                    },
+                    "representment": "pending"
+                  },
+                  "provenance": "rail_api_verified",
+                  "source_event_hash": "sha256:4f79008e8615a8fbdb9321ee5baea54260d8dce37f7d30877e2850b9598d3b93"
+                },
+                {
+                  "value": {
+                    "type": "resolved_for_buyer",
+                    "source": "stripe",
+                    "reported_by": "stripe",
+                    "occurred_at": "2026-12-31T12:00:03.000Z",
+                    "amount_minor": 2200,
+                    "rail_refs": {
+                      "payment_intent_id": "pi_synthetic_order_1",
+                      "charge_id": "ch_synthetic_order_1"
+                    },
+                    "representment": "lost"
+                  },
+                  "provenance": "rail_api_verified",
+                  "source_event_hash": "sha256:38fc4b2f0d4df7468826410f4c1ca76c95d36060645670ef303d302a296deab8"
+                }
+              ],
+              "constraint_results": {
+                "status": "missing"
+              },
+              "match": {
+                "status": "missing"
+              },
+              "recommendation": {
+                "value": "Weak evidence — recommend accept dispute",
+                "provenance": "notary_observed",
+                "source_event_hash": "sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759"
+              }
+            },
+            "sealed_turn_attestation": {
+              "status": "missing"
+            },
+            "network": {
+              "assurance": {
+                "value": {
+                  "level": "L0"
+                },
+                "provenance": "notary_observed",
+                "source_event_hash": "sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759"
+              },
+              "confirmation": {
+                "status": "missing"
+              },
+              "agent_id": {
+                "value": "synthetic-agent",
+                "provenance": "agent_asserted",
+                "source_event_hash": "sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759"
+              },
+              "ce_3_0": {
+                "prior_undisputed_transactions": {
+                  "status": "merchant_supplied"
+                },
+                "device": {
+                  "status": "merchant_supplied"
+                },
+                "ip": {
+                  "status": "merchant_supplied"
+                },
+                "payment_token_linkage": {
+                  "status": "merchant_supplied"
+                },
+                "assessment": "not_assessed"
+              }
+            },
+            "visa_4_1_23": {
+              "confirmation_provider": {
+                "status": "missing"
+              },
+              "cardholder_accessible_order_confirmation": {
+                "status": "missing"
+              },
+              "available_120_days": {
+                "status": "missing"
+              },
+              "merchant_contact": {
+                "status": "missing"
+              },
+              "goods_or_services": {
+                "status": "missing"
+              },
+              "total_and_currency": {
+                "status": "missing"
+              },
+              "cancellation_terms": {
+                "status": "missing"
+              },
+              "refund_terms": {
+                "status": "missing"
+              },
+              "repeated_purchase_terms": {
+                "status": "missing"
+              }
+            }
+          }
+        },
+        "evidence_hash": "sha256:de9be2758f7c3e27140303c179fcb9e4fffb99bc32f49b67dcbdbd7552f1a961",
+        "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.3pvidY98PicUAwPBefy55P_7mbwy9Jtn3L29dVLxqWE.QwgxK7OoCNKimocc-a23CLVCffYk9GxM6SvfzB9PWsWqnDUUarA-D0nm2xaEGl_a4RNHTARirnaCpyFQRKbiCQ"
+      },
+      "verifies": true,
+      "relying_party_verifies": true,
+      "negatives": {
+        "tampered_content": {
+          "reason_code": "visa:13.1",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "wrong_recipient": {
+          "expected": {
+            "role": "merchant",
+            "recipient_id": "synthetic-wrong-recipient"
+          },
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "legacy_id_current_hash": {
+          "envelope_fields": {
+            "pack_id": "synthetic-evidence-merchant"
+          },
+          "outer_fields": {
+            "evidence_hash": "sha256:d2233077f25abbd109668da0f8ae98cdda72232d07edd8db8c135d9ef56a4444"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.0iMwd_Jau9EJZo2g-K6YzdpyIy0H7djbjBNdnvVqREQ.rNICgBM2ClxL3SWHWhGtUjkgejsZLT2il6t29O0V8DT_HHlqDaInxufaaLfwS0QiLgbBkQloGuTe8-qr8pdeDA",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "current_id_legacy_hash": {
+          "envelope_fields": {
+            "evidence_id": "synthetic-evidence-merchant"
+          },
+          "outer_fields": {
+            "pack_hash": "sha256:de9be2758f7c3e27140303c179fcb9e4fffb99bc32f49b67dcbdbd7552f1a961"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.3pvidY98PicUAwPBefy55P_7mbwy9Jtn3L29dVLxqWE.QwgxK7OoCNKimocc-a23CLVCffYk9GxM6SvfzB9PWsWqnDUUarA-D0nm2xaEGl_a4RNHTARirnaCpyFQRKbiCQ",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "both_ids": {
+          "envelope_fields": {
+            "evidence_id": "synthetic-evidence-merchant",
+            "pack_id": "synthetic-evidence-merchant"
+          },
+          "outer_fields": {
+            "evidence_hash": "sha256:0c77e2d6e754fad9a0a9fffe45d82890bb49cceff49c9b36c67783fccea7ad0f"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.DHfi1udU-tmgqf_-RdgokLtJzO_0nJs2xneD_M6nrQ8.YDziQldMpPLAG2G7NTGgJwZQVuUMBnQXPTRXiFR0pW8Po1s3sBmyYfQjCtefydhKLByCSt0b6x_xfmCXhlMvAQ",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "both_hashes": {
+          "envelope_fields": {
+            "evidence_id": "synthetic-evidence-merchant"
+          },
+          "outer_fields": {
+            "evidence_hash": "sha256:de9be2758f7c3e27140303c179fcb9e4fffb99bc32f49b67dcbdbd7552f1a961",
+            "pack_hash": "sha256:de9be2758f7c3e27140303c179fcb9e4fffb99bc32f49b67dcbdbd7552f1a961"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.3pvidY98PicUAwPBefy55P_7mbwy9Jtn3L29dVLxqWE.QwgxK7OoCNKimocc-a23CLVCffYk9GxM6SvfzB9PWsWqnDUUarA-D0nm2xaEGl_a4RNHTARirnaCpyFQRKbiCQ",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "neither_id": {
+          "envelope_fields": {},
+          "outer_fields": {
+            "evidence_hash": "sha256:7aa3687f4d682118f860a81ae4e520d4dc915355aec0d1d791d89ef218c4be02"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.eqNof01oIRj4YKga5OUg1NyRU1WuwNHXkdie8hjEvgI.mNMn36AeO_h-TnJdkP-aiLi5ADSlNKvWWa1g7oIDyRRGuJGzoCofJZ7KLnWaKnJbd3yV4TXOdaESCO7iwiboCw",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "neither_hash": {
+          "envelope_fields": {
+            "evidence_id": "synthetic-evidence-merchant"
+          },
+          "outer_fields": {},
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.3pvidY98PicUAwPBefy55P_7mbwy9Jtn3L29dVLxqWE.QwgxK7OoCNKimocc-a23CLVCffYk9GxM6SvfzB9PWsWqnDUUarA-D0nm2xaEGl_a4RNHTARirnaCpyFQRKbiCQ",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "extra_envelope_member": {
+          "envelope_fields": {
+            "evidence_id": "synthetic-evidence-merchant",
+            "extra": "synthetic-evidence-merchant"
+          },
+          "outer_fields": {
+            "evidence_hash": "sha256:72a1c6838fdfaea29c6ec6caa17ce7356297b084b0cb255ef2f14d50bb4f2941"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.cqHGg4_frqKcbsbKoXznNWKXsISwyyVe8vFNULtPKUE.UwdaeqF5Okc4Eel4oajRRUzZQn0B_jlPrM0vIYANJ-xGwlSkF1wOkI1uRDTjtfOVM6V0sT9YFmAg_wU9doP9CA",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "extra_evidence_member": {
+          "envelope_fields": {
+            "evidence_id": "synthetic-evidence-merchant"
+          },
+          "outer_fields": {
+            "evidence_hash": "sha256:de9be2758f7c3e27140303c179fcb9e4fffb99bc32f49b67dcbdbd7552f1a961",
+            "extra": "sha256:de9be2758f7c3e27140303c179fcb9e4fffb99bc32f49b67dcbdbd7552f1a961"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.3pvidY98PicUAwPBefy55P_7mbwy9Jtn3L29dVLxqWE.QwgxK7OoCNKimocc-a23CLVCffYk9GxM6SvfzB9PWsWqnDUUarA-D0nm2xaEGl_a4RNHTARirnaCpyFQRKbiCQ",
+          "verifies": false,
+          "relying_party_verifies": false
+        }
+      }
+    },
+    {
+      "shape": "current",
+      "authorization": {
+        "case_id": "case-synthetic-dispute-1",
+        "role": "owner",
+        "recipient_id": "synthetic-owner",
+        "customer_id": "synthetic-recipient-vectors",
+        "receipt_id": "01MB5ZH9G0040G2081040G2081",
+        "single_merchant_scope": true
+      },
+      "request": {
+        "case_id": "case-synthetic-dispute-1",
+        "role": "owner",
+        "reason_code": "visa:10.4",
+        "evidence_id": "synthetic-evidence-owner",
+        "issued_at": "2026-12-31T12:00:05.000Z"
+      },
+      "envelope_jcs": "{\"case_id\":\"case-synthetic-dispute-1\",\"content\":{\"context\":{\"case_id\":\"case-synthetic-dispute-1\",\"reason_code\":\"visa:10.4\",\"recipient\":\"owner\"},\"fields\":{\"agent_id\":{\"provenance\":\"agent_asserted\",\"source_event_hash\":\"sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759\",\"value\":\"synthetic-agent\"},\"amount\":{\"status\":\"missing\"},\"assurance\":{\"provenance\":\"notary_observed\",\"source_event_hash\":\"sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759\",\"value\":{\"level\":\"L0\"}},\"capture_status\":{\"provenance\":\"agent_asserted\",\"source_event_hash\":\"sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759\",\"value\":\"no_turns_captured\"},\"cart_mandate\":{\"status\":\"missing\"},\"cart_total\":{\"status\":\"missing\"},\"commitment\":{\"status\":\"missing\"},\"confirmations\":{\"status\":\"missing\"},\"constraint_results\":{\"status\":\"missing\"},\"delivery_proof\":{\"status\":\"missing\"},\"derivation\":{\"status\":\"missing\"},\"intent_mandate\":{\"status\":\"missing\"},\"items\":{\"status\":\"missing\"},\"later_withdrawals\":[],\"match\":{\"status\":\"missing\"},\"merchant\":{\"status\":\"missing\"},\"outcomes\":[{\"provenance\":\"rail_api_verified\",\"source_event_hash\":\"sha256:380ca07b802efef01cdf4246ef076a7b7d5b51e8a1540c1f95780bdf57229a05\",\"value\":{\"amount_minor\":300,\"occurred_at\":\"2026-12-31T12:00:01.000Z\",\"outcome_id\":\"synthetic-refund-1\",\"rail_refs\":{\"charge_id\":\"ch_synthetic_order_1\",\"payment_intent_id\":\"pi_synthetic_order_1\"},\"reported_by\":\"stripe\",\"source\":\"stripe\",\"type\":\"partial_reversal\"}},{\"provenance\":\"rail_api_verified\",\"source_event_hash\":\"sha256:4f79008e8615a8fbdb9321ee5baea54260d8dce37f7d30877e2850b9598d3b93\",\"value\":{\"amount_minor\":2200,\"occurred_at\":\"2026-12-31T12:00:02.000Z\",\"outcome_id\":\"synthetic-dispute-1-open\",\"rail_refs\":{\"charge_id\":\"ch_synthetic_order_1\",\"payment_intent_id\":\"pi_synthetic_order_1\"},\"reason_code\":\"visa:10.4\",\"reported_by\":\"stripe\",\"representment\":\"pending\",\"source\":\"stripe\",\"type\":\"dispute_opened\"}},{\"provenance\":\"rail_api_verified\",\"source_event_hash\":\"sha256:38fc4b2f0d4df7468826410f4c1ca76c95d36060645670ef303d302a296deab8\",\"value\":{\"amount_minor\":2200,\"occurred_at\":\"2026-12-31T12:00:03.000Z\",\"outcome_id\":\"synthetic-dispute-1-close\",\"rail_refs\":{\"charge_id\":\"ch_synthetic_order_1\",\"payment_intent_id\":\"pi_synthetic_order_1\"},\"reason_code\":\"visa:10.4\",\"reported_by\":\"stripe\",\"representment\":\"lost\",\"source\":\"stripe\",\"type\":\"resolved_for_buyer\"}}],\"payment_mandate\":{\"status\":\"missing\"},\"quote\":{\"provenance\":\"agent_asserted\",\"source_event_hash\":\"sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759\",\"value\":{\"currency\":\"USD\",\"quoted_minor\":2500}},\"rail_references\":{\"status\":\"missing\"},\"recommendation\":{\"provenance\":\"notary_observed\",\"source_event_hash\":\"sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759\",\"value\":\"Weak evidence — recommend accept dispute\"}},\"mapping\":\"mapped\",\"mapping_version\":\"map-v1\",\"network\":{\"agent_id\":{\"provenance\":\"agent_asserted\",\"source_event_hash\":\"sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759\",\"value\":\"synthetic-agent\"},\"assurance\":{\"provenance\":\"notary_observed\",\"source_event_hash\":\"sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759\",\"value\":{\"level\":\"L0\"}},\"ce_3_0\":{\"assessment\":\"not_assessed\",\"device\":{\"status\":\"merchant_supplied\"},\"ip\":{\"status\":\"merchant_supplied\"},\"payment_token_linkage\":{\"status\":\"merchant_supplied\"},\"prior_undisputed_transactions\":{\"status\":\"merchant_supplied\"}},\"confirmation\":{\"status\":\"missing\"}},\"sealed_turn_attestation\":{\"status\":\"missing\"},\"visa_4_1_23\":{\"available_120_days\":{\"status\":\"missing\"},\"cancellation_terms\":{\"status\":\"missing\"},\"cardholder_accessible_order_confirmation\":{\"status\":\"missing\"},\"confirmation_provider\":{\"status\":\"missing\"},\"goods_or_services\":{\"status\":\"missing\"},\"merchant_contact\":{\"status\":\"missing\"},\"refund_terms\":{\"status\":\"missing\"},\"repeated_purchase_terms\":{\"status\":\"missing\"},\"total_and_currency\":{\"status\":\"missing\"}}},\"customer_id\":\"synthetic-recipient-vectors\",\"domain\":\"notary.v1.evidence\",\"evidence_id\":\"synthetic-evidence-owner\",\"head_event_hash\":\"sha256:38fc4b2f0d4df7468826410f4c1ca76c95d36060645670ef303d302a296deab8\",\"issued_at\":\"2026-12-31T12:00:05.000Z\",\"mapping_version\":\"map-v1\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"recipient_id\":\"synthetic-owner\",\"role\":\"owner\"}",
+      "signing_input": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.qGwslhdaZ4hJddKHVmSQt36i5ogbo4uU9FuxKcy5MMk",
+      "evidence": {
+        "envelope": {
+          "domain": "notary.v1.evidence",
+          "evidence_id": "synthetic-evidence-owner",
+          "customer_id": "synthetic-recipient-vectors",
+          "receipt_id": "01MB5ZH9G0040G2081040G2081",
+          "case_id": "case-synthetic-dispute-1",
+          "recipient_id": "synthetic-owner",
+          "role": "owner",
+          "head_event_hash": "sha256:38fc4b2f0d4df7468826410f4c1ca76c95d36060645670ef303d302a296deab8",
+          "mapping_version": "map-v1",
+          "issued_at": "2026-12-31T12:00:05.000Z",
+          "content": {
+            "context": {
+              "recipient": "owner",
+              "case_id": "case-synthetic-dispute-1",
+              "reason_code": "visa:10.4"
+            },
+            "mapping_version": "map-v1",
+            "mapping": "mapped",
+            "fields": {
+              "assurance": {
+                "value": {
+                  "level": "L0"
+                },
+                "provenance": "notary_observed",
+                "source_event_hash": "sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759"
+              },
+              "confirmations": {
+                "status": "missing"
+              },
+              "later_withdrawals": [],
+              "agent_id": {
+                "value": "synthetic-agent",
+                "provenance": "agent_asserted",
+                "source_event_hash": "sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759"
+              },
+              "items": {
+                "status": "missing"
+              },
+              "cart_total": {
+                "status": "missing"
+              },
+              "rail_references": {
+                "status": "missing"
+              },
+              "delivery_proof": {
+                "status": "missing"
+              },
+              "outcomes": [
+                {
+                  "value": {
+                    "type": "partial_reversal",
+                    "source": "stripe",
+                    "reported_by": "stripe",
+                    "occurred_at": "2026-12-31T12:00:01.000Z",
+                    "amount_minor": 300,
+                    "rail_refs": {
+                      "payment_intent_id": "pi_synthetic_order_1",
+                      "charge_id": "ch_synthetic_order_1"
+                    },
+                    "outcome_id": "synthetic-refund-1"
+                  },
+                  "provenance": "rail_api_verified",
+                  "source_event_hash": "sha256:380ca07b802efef01cdf4246ef076a7b7d5b51e8a1540c1f95780bdf57229a05"
+                },
+                {
+                  "value": {
+                    "type": "dispute_opened",
+                    "source": "stripe",
+                    "reported_by": "stripe",
+                    "occurred_at": "2026-12-31T12:00:02.000Z",
+                    "amount_minor": 2200,
+                    "rail_refs": {
+                      "payment_intent_id": "pi_synthetic_order_1",
+                      "charge_id": "ch_synthetic_order_1"
+                    },
+                    "representment": "pending",
+                    "outcome_id": "synthetic-dispute-1-open",
+                    "reason_code": "visa:10.4"
+                  },
+                  "provenance": "rail_api_verified",
+                  "source_event_hash": "sha256:4f79008e8615a8fbdb9321ee5baea54260d8dce37f7d30877e2850b9598d3b93"
+                },
+                {
+                  "value": {
+                    "type": "resolved_for_buyer",
+                    "source": "stripe",
+                    "reported_by": "stripe",
+                    "occurred_at": "2026-12-31T12:00:03.000Z",
+                    "amount_minor": 2200,
+                    "rail_refs": {
+                      "payment_intent_id": "pi_synthetic_order_1",
+                      "charge_id": "ch_synthetic_order_1"
+                    },
+                    "representment": "lost",
+                    "outcome_id": "synthetic-dispute-1-close",
+                    "reason_code": "visa:10.4"
+                  },
+                  "provenance": "rail_api_verified",
+                  "source_event_hash": "sha256:38fc4b2f0d4df7468826410f4c1ca76c95d36060645670ef303d302a296deab8"
+                }
+              ],
+              "constraint_results": {
+                "status": "missing"
+              },
+              "match": {
+                "status": "missing"
+              },
+              "recommendation": {
+                "value": "Weak evidence — recommend accept dispute",
+                "provenance": "notary_observed",
+                "source_event_hash": "sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759"
+              },
+              "intent_mandate": {
+                "status": "missing"
+              },
+              "payment_mandate": {
+                "status": "missing"
+              },
+              "cart_mandate": {
+                "status": "missing"
+              },
+              "derivation": {
+                "status": "missing"
+              },
+              "capture_status": {
+                "value": "no_turns_captured",
+                "provenance": "agent_asserted",
+                "source_event_hash": "sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759"
+              },
+              "commitment": {
+                "status": "missing"
+              },
+              "quote": {
+                "value": {
+                  "quoted_minor": 2500,
+                  "currency": "USD"
+                },
+                "provenance": "agent_asserted",
+                "source_event_hash": "sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759"
+              },
+              "amount": {
+                "status": "missing"
+              },
+              "merchant": {
+                "status": "missing"
+              }
+            },
+            "sealed_turn_attestation": {
+              "status": "missing"
+            },
+            "network": {
+              "assurance": {
+                "value": {
+                  "level": "L0"
+                },
+                "provenance": "notary_observed",
+                "source_event_hash": "sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759"
+              },
+              "confirmation": {
+                "status": "missing"
+              },
+              "agent_id": {
+                "value": "synthetic-agent",
+                "provenance": "agent_asserted",
+                "source_event_hash": "sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759"
+              },
+              "ce_3_0": {
+                "prior_undisputed_transactions": {
+                  "status": "merchant_supplied"
+                },
+                "device": {
+                  "status": "merchant_supplied"
+                },
+                "ip": {
+                  "status": "merchant_supplied"
+                },
+                "payment_token_linkage": {
+                  "status": "merchant_supplied"
+                },
+                "assessment": "not_assessed"
+              }
+            },
+            "visa_4_1_23": {
+              "confirmation_provider": {
+                "status": "missing"
+              },
+              "cardholder_accessible_order_confirmation": {
+                "status": "missing"
+              },
+              "available_120_days": {
+                "status": "missing"
+              },
+              "merchant_contact": {
+                "status": "missing"
+              },
+              "goods_or_services": {
+                "status": "missing"
+              },
+              "total_and_currency": {
+                "status": "missing"
+              },
+              "cancellation_terms": {
+                "status": "missing"
+              },
+              "refund_terms": {
+                "status": "missing"
+              },
+              "repeated_purchase_terms": {
+                "status": "missing"
+              }
+            }
+          }
+        },
+        "evidence_hash": "sha256:a86c2c96175a67884975d287566490b77ea2e6881ba38b94f45bb129ccb930c9",
+        "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.qGwslhdaZ4hJddKHVmSQt36i5ogbo4uU9FuxKcy5MMk.FeQml6oH1csz-zYPA8KR8PEYLN2S2PQrrhGsBTJJJ9y2d2JNptDpXQIvZ9k4JdKwTwusy4fX95UKiRkxgxRHDA"
+      },
+      "verifies": true,
+      "relying_party_verifies": true,
+      "negatives": {
+        "tampered_content": {
+          "reason_code": "visa:13.1",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "wrong_recipient": {
+          "expected": {
+            "role": "owner",
+            "recipient_id": "synthetic-wrong-recipient"
+          },
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "legacy_id_current_hash": {
+          "envelope_fields": {
+            "pack_id": "synthetic-evidence-owner"
+          },
+          "outer_fields": {
+            "evidence_hash": "sha256:2e79f43607603a9b7e7ba4352a02ac66c475edeefabcab9718566eb18c894029"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.Lnn0NgdgOpt-e6Q1KgKsZsR17e76vKuXGFZusYyJQCk._NS0mPkv3ADuf3e1WqNF4ALHWdDhXVWz-W8y5IUwxD1bZ674eIyEX-IAzO8oavuSWVbiQI_mVRvHC2B99a4HDQ",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "current_id_legacy_hash": {
+          "envelope_fields": {
+            "evidence_id": "synthetic-evidence-owner"
+          },
+          "outer_fields": {
+            "pack_hash": "sha256:a86c2c96175a67884975d287566490b77ea2e6881ba38b94f45bb129ccb930c9"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.qGwslhdaZ4hJddKHVmSQt36i5ogbo4uU9FuxKcy5MMk.FeQml6oH1csz-zYPA8KR8PEYLN2S2PQrrhGsBTJJJ9y2d2JNptDpXQIvZ9k4JdKwTwusy4fX95UKiRkxgxRHDA",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "both_ids": {
+          "envelope_fields": {
+            "evidence_id": "synthetic-evidence-owner",
+            "pack_id": "synthetic-evidence-owner"
+          },
+          "outer_fields": {
+            "evidence_hash": "sha256:46a860b6ce560d4065fe90f69f995cf4a63dd15a9370c01530ace7ad36140bbc"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.Rqhgts5WDUBl_pD2n5lc9KY90VqTcMAVMKznrTYUC7w.K_UV23zKCf5dzlRevZzIydV9MlOMeUVy82ReF2caSQs7BQVKLKF98BbPYE4d7eDDIdRr-coSJGRnmh-3SgbRAA",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "both_hashes": {
+          "envelope_fields": {
+            "evidence_id": "synthetic-evidence-owner"
+          },
+          "outer_fields": {
+            "evidence_hash": "sha256:a86c2c96175a67884975d287566490b77ea2e6881ba38b94f45bb129ccb930c9",
+            "pack_hash": "sha256:a86c2c96175a67884975d287566490b77ea2e6881ba38b94f45bb129ccb930c9"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.qGwslhdaZ4hJddKHVmSQt36i5ogbo4uU9FuxKcy5MMk.FeQml6oH1csz-zYPA8KR8PEYLN2S2PQrrhGsBTJJJ9y2d2JNptDpXQIvZ9k4JdKwTwusy4fX95UKiRkxgxRHDA",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "neither_id": {
+          "envelope_fields": {},
+          "outer_fields": {
+            "evidence_hash": "sha256:625fac5e47a846fe27ee4f24f24ced06e90eb3da7d81493a75d2431f3548e519"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.Yl-sXkeoRv4n7k8k8kztBukOs9p9gUk6ddJDHzVI5Rk.BfIu4w1BR-LnZfh9HElULJCmeMVYF8s4xA8gJr56hJdZAvRfTNuIa7zZLYYfDE3fzQSPOep2z6QFZTq6vY8fBg",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "neither_hash": {
+          "envelope_fields": {
+            "evidence_id": "synthetic-evidence-owner"
+          },
+          "outer_fields": {},
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.qGwslhdaZ4hJddKHVmSQt36i5ogbo4uU9FuxKcy5MMk.FeQml6oH1csz-zYPA8KR8PEYLN2S2PQrrhGsBTJJJ9y2d2JNptDpXQIvZ9k4JdKwTwusy4fX95UKiRkxgxRHDA",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "extra_envelope_member": {
+          "envelope_fields": {
+            "evidence_id": "synthetic-evidence-owner",
+            "extra": "synthetic-evidence-owner"
+          },
+          "outer_fields": {
+            "evidence_hash": "sha256:12462708360c7e2fc62aebcc1c5af9f2063f76fa88b8174c8ecc435f62218ef1"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.EkYnCDYMfi_GKuvMHFr58gY_dvqIuBdMjsxDX2IhjvE.ySF45v8LvolMZGfmX-QBD00_w9dwybohGAeNocAdoEmwhxRGOk_BGXRDNYH2343cp46c1QCvEp--h46PdRikCQ",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "extra_evidence_member": {
+          "envelope_fields": {
+            "evidence_id": "synthetic-evidence-owner"
+          },
+          "outer_fields": {
+            "evidence_hash": "sha256:a86c2c96175a67884975d287566490b77ea2e6881ba38b94f45bb129ccb930c9",
+            "extra": "sha256:a86c2c96175a67884975d287566490b77ea2e6881ba38b94f45bb129ccb930c9"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.qGwslhdaZ4hJddKHVmSQt36i5ogbo4uU9FuxKcy5MMk.FeQml6oH1csz-zYPA8KR8PEYLN2S2PQrrhGsBTJJJ9y2d2JNptDpXQIvZ9k4JdKwTwusy4fX95UKiRkxgxRHDA",
+          "verifies": false,
+          "relying_party_verifies": false
+        }
+      }
+    },
+    {
+      "shape": "current",
+      "authorization": {
+        "case_id": "case-synthetic-dispute-1",
+        "role": "issuer",
+        "recipient_id": "synthetic-issuer",
+        "customer_id": "synthetic-recipient-vectors",
+        "receipt_id": "01MB5ZH9G0040G2081040G2081",
+        "single_merchant_scope": true
+      },
+      "request": {
+        "case_id": "case-synthetic-dispute-1",
+        "role": "issuer",
+        "reason_code": "visa:10.4",
+        "evidence_id": "synthetic-evidence-issuer",
+        "issued_at": "2026-12-31T12:00:05.000Z"
+      },
+      "envelope_jcs": "{\"case_id\":\"case-synthetic-dispute-1\",\"content\":{\"context\":{\"case_id\":\"case-synthetic-dispute-1\",\"reason_code\":\"visa:10.4\",\"recipient\":\"issuer\"},\"fields\":{\"amount\":{\"status\":\"missing\"},\"assurance\":{\"provenance\":\"notary_observed\",\"source_event_hash\":\"sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759\",\"value\":{\"level\":\"L0\"}},\"confirmations\":{\"status\":\"missing\"},\"later_withdrawals\":[],\"merchant\":{\"status\":\"missing\"}},\"mapping\":\"mapped\",\"mapping_version\":\"map-v1\",\"network\":{\"agent_id\":{\"status\":\"withheld\"},\"assurance\":{\"provenance\":\"notary_observed\",\"source_event_hash\":\"sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759\",\"value\":{\"level\":\"L0\"}},\"ce_3_0\":{\"assessment\":\"not_assessed\",\"device\":{\"status\":\"merchant_supplied\"},\"ip\":{\"status\":\"merchant_supplied\"},\"payment_token_linkage\":{\"status\":\"merchant_supplied\"},\"prior_undisputed_transactions\":{\"status\":\"merchant_supplied\"}},\"confirmation\":{\"status\":\"missing\"}},\"sealed_turn_attestation\":{\"status\":\"missing\"},\"visa_4_1_23\":{\"available_120_days\":{\"status\":\"missing\"},\"cancellation_terms\":{\"status\":\"missing\"},\"cardholder_accessible_order_confirmation\":{\"status\":\"missing\"},\"confirmation_provider\":{\"status\":\"missing\"},\"goods_or_services\":{\"status\":\"withheld\"},\"merchant_contact\":{\"status\":\"missing\"},\"refund_terms\":{\"status\":\"missing\"},\"repeated_purchase_terms\":{\"status\":\"missing\"},\"total_and_currency\":{\"status\":\"missing\"}}},\"customer_id\":\"synthetic-recipient-vectors\",\"domain\":\"notary.v1.evidence\",\"evidence_id\":\"synthetic-evidence-issuer\",\"head_event_hash\":\"sha256:38fc4b2f0d4df7468826410f4c1ca76c95d36060645670ef303d302a296deab8\",\"issued_at\":\"2026-12-31T12:00:05.000Z\",\"mapping_version\":\"map-v1\",\"receipt_id\":\"01MB5ZH9G0040G2081040G2081\",\"recipient_id\":\"synthetic-issuer\",\"role\":\"issuer\"}",
+      "signing_input": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.VBA_WC_vY4o3FTT9wfAUaaG8mF9PQsnLkPuZ1-q81mg",
+      "evidence": {
+        "envelope": {
+          "domain": "notary.v1.evidence",
+          "evidence_id": "synthetic-evidence-issuer",
+          "customer_id": "synthetic-recipient-vectors",
+          "receipt_id": "01MB5ZH9G0040G2081040G2081",
+          "case_id": "case-synthetic-dispute-1",
+          "recipient_id": "synthetic-issuer",
+          "role": "issuer",
+          "head_event_hash": "sha256:38fc4b2f0d4df7468826410f4c1ca76c95d36060645670ef303d302a296deab8",
+          "mapping_version": "map-v1",
+          "issued_at": "2026-12-31T12:00:05.000Z",
+          "content": {
+            "context": {
+              "recipient": "issuer",
+              "case_id": "case-synthetic-dispute-1",
+              "reason_code": "visa:10.4"
+            },
+            "mapping_version": "map-v1",
+            "mapping": "mapped",
+            "fields": {
+              "assurance": {
+                "value": {
+                  "level": "L0"
+                },
+                "provenance": "notary_observed",
+                "source_event_hash": "sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759"
+              },
+              "confirmations": {
+                "status": "missing"
+              },
+              "later_withdrawals": [],
+              "amount": {
+                "status": "missing"
+              },
+              "merchant": {
+                "status": "missing"
+              }
+            },
+            "sealed_turn_attestation": {
+              "status": "missing"
+            },
+            "network": {
+              "assurance": {
+                "value": {
+                  "level": "L0"
+                },
+                "provenance": "notary_observed",
+                "source_event_hash": "sha256:a7ea7980a567976cad98689ae31aca3742e52c3ecdc0b7e31342a07db5544759"
+              },
+              "confirmation": {
+                "status": "missing"
+              },
+              "agent_id": {
+                "status": "withheld"
+              },
+              "ce_3_0": {
+                "prior_undisputed_transactions": {
+                  "status": "merchant_supplied"
+                },
+                "device": {
+                  "status": "merchant_supplied"
+                },
+                "ip": {
+                  "status": "merchant_supplied"
+                },
+                "payment_token_linkage": {
+                  "status": "merchant_supplied"
+                },
+                "assessment": "not_assessed"
+              }
+            },
+            "visa_4_1_23": {
+              "confirmation_provider": {
+                "status": "missing"
+              },
+              "cardholder_accessible_order_confirmation": {
+                "status": "missing"
+              },
+              "available_120_days": {
+                "status": "missing"
+              },
+              "merchant_contact": {
+                "status": "missing"
+              },
+              "goods_or_services": {
+                "status": "withheld"
+              },
+              "total_and_currency": {
+                "status": "missing"
+              },
+              "cancellation_terms": {
+                "status": "missing"
+              },
+              "refund_terms": {
+                "status": "missing"
+              },
+              "repeated_purchase_terms": {
+                "status": "missing"
+              }
+            }
+          }
+        },
+        "evidence_hash": "sha256:54103f582fef638a371534fdc1f01469a1bc985f4f42c9cb90fb99d7eabcd668",
+        "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.VBA_WC_vY4o3FTT9wfAUaaG8mF9PQsnLkPuZ1-q81mg.PjndpV_EjTkUOkuZfJeIDnGRnt54ajvphb0A4YULl8mbk8n9vKG6ZTRBHbZqMWSLQMh6NMQgJaJbo4OugjeSBQ"
+      },
+      "verifies": true,
+      "relying_party_verifies": true,
+      "negatives": {
+        "tampered_content": {
+          "reason_code": "visa:13.1",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "wrong_recipient": {
+          "expected": {
+            "role": "issuer",
+            "recipient_id": "synthetic-wrong-recipient"
+          },
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "legacy_id_current_hash": {
+          "envelope_fields": {
+            "pack_id": "synthetic-evidence-issuer"
+          },
+          "outer_fields": {
+            "evidence_hash": "sha256:8a9bd5ab5e2d223255a97d1690b2ad16be22d6e73bfab1f6e4cdb2dde1014460"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.ipvVq14tIjJVqX0WkLKtFr4i1uc7-rH25M2y3eEBRGA.pRXnFdCR_WgaqFR0izI2McsyWmbLCp_TtAqe_PXXXLCUKIHC33mNkYtyGIc_oMc7pC4qqMFlzPsyxcHhwvvrBQ",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "current_id_legacy_hash": {
+          "envelope_fields": {
+            "evidence_id": "synthetic-evidence-issuer"
+          },
+          "outer_fields": {
+            "pack_hash": "sha256:54103f582fef638a371534fdc1f01469a1bc985f4f42c9cb90fb99d7eabcd668"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.VBA_WC_vY4o3FTT9wfAUaaG8mF9PQsnLkPuZ1-q81mg.PjndpV_EjTkUOkuZfJeIDnGRnt54ajvphb0A4YULl8mbk8n9vKG6ZTRBHbZqMWSLQMh6NMQgJaJbo4OugjeSBQ",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "both_ids": {
+          "envelope_fields": {
+            "evidence_id": "synthetic-evidence-issuer",
+            "pack_id": "synthetic-evidence-issuer"
+          },
+          "outer_fields": {
+            "evidence_hash": "sha256:f53ec0db3b85f5d801ce74a62bc2b5cc9b134ffbdab4207a14c685b7370f25ad"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.9T7A2zuF9dgBznSmK8K1zJsTT_vatCB6FMaFtzcPJa0.752kmMk57BzElwnT0MScOx1nkEOl4zzpyD03Voae23wPn6w1Xdt-D6s5cx5Y33008QzLUMFeXJgSntnPBG3zCQ",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "both_hashes": {
+          "envelope_fields": {
+            "evidence_id": "synthetic-evidence-issuer"
+          },
+          "outer_fields": {
+            "evidence_hash": "sha256:54103f582fef638a371534fdc1f01469a1bc985f4f42c9cb90fb99d7eabcd668",
+            "pack_hash": "sha256:54103f582fef638a371534fdc1f01469a1bc985f4f42c9cb90fb99d7eabcd668"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.VBA_WC_vY4o3FTT9wfAUaaG8mF9PQsnLkPuZ1-q81mg.PjndpV_EjTkUOkuZfJeIDnGRnt54ajvphb0A4YULl8mbk8n9vKG6ZTRBHbZqMWSLQMh6NMQgJaJbo4OugjeSBQ",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "neither_id": {
+          "envelope_fields": {},
+          "outer_fields": {
+            "evidence_hash": "sha256:a36e73d9615ca9d66e4610e0180eca2f5b1e1ad59bef004f299bfcfd3163a325"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.o25z2WFcqdZuRhDgGA7KL1seGtWb7wBPKZv8_TFjoyU.R9e50AOeSmpI3X6zRYHlkiVmxKli36ME4kvwvcxgpytpIuI0osey0_BDUhZVV210ZND3hG7zF_1EI-tCP13MBw",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "neither_hash": {
+          "envelope_fields": {
+            "evidence_id": "synthetic-evidence-issuer"
+          },
+          "outer_fields": {},
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.VBA_WC_vY4o3FTT9wfAUaaG8mF9PQsnLkPuZ1-q81mg.PjndpV_EjTkUOkuZfJeIDnGRnt54ajvphb0A4YULl8mbk8n9vKG6ZTRBHbZqMWSLQMh6NMQgJaJbo4OugjeSBQ",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "extra_envelope_member": {
+          "envelope_fields": {
+            "evidence_id": "synthetic-evidence-issuer",
+            "extra": "synthetic-evidence-issuer"
+          },
+          "outer_fields": {
+            "evidence_hash": "sha256:933605de30d6bd1014b2f6d8d3d891c4ea0e4513fe1602e2f046f8e81d5767cb"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.kzYF3jDWvRAUsvbY09iRxOoORRP-FgLi8Eb46B1XZ8s.xM-bGGcb9ylFfaIasDxG5cQiZnaDXgRfokeWR0FaBfV2fA6A4cxYoDmZ2OgfuBpWN8paCa_JDcQwNfYFYTp-BA",
+          "verifies": false,
+          "relying_party_verifies": false
+        },
+        "extra_evidence_member": {
+          "envelope_fields": {
+            "evidence_id": "synthetic-evidence-issuer"
+          },
+          "outer_fields": {
+            "evidence_hash": "sha256:54103f582fef638a371534fdc1f01469a1bc985f4f42c9cb90fb99d7eabcd668",
+            "extra": "sha256:54103f582fef638a371534fdc1f01469a1bc985f4f42c9cb90fb99d7eabcd668"
+          },
+          "signature_jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImRldi1yZWNpcGllbnQtdmVjdG9yLWV2aWRlbmNlIn0.VBA_WC_vY4o3FTT9wfAUaaG8mF9PQsnLkPuZ1-q81mg.PjndpV_EjTkUOkuZfJeIDnGRnt54ajvphb0A4YULl8mbk8n9vKG6ZTRBHbZqMWSLQMh6NMQgJaJbo4OugjeSBQ",
+          "verifies": false,
+          "relying_party_verifies": false
+        }
+      }
+    }
+  ]
+}
