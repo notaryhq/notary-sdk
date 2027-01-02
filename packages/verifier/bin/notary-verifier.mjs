@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: Apache-2.0
 
-import { readFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import { verifyEvidence } from "../dist/index.js";
+import { readJson } from "./read-json.mjs";
 
 const usage = `Usage: notary-verifier <evidence.json> --keys <keys.json> --recipient-id <id>
   --role <owner|merchant|issuer> [--case-id <id>] [--head-event-hash <hash>]
@@ -11,9 +11,10 @@ const usage = `Usage: notary-verifier <evidence.json> --keys <keys.json> --recip
 
 Checkpoint verification requires both --case-id and --head-event-hash.`;
 
-async function readJson(path) {
-  const data = await readFile(path);
-  return JSON.parse(new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(data));
+function terminalJson(value) {
+  return JSON.stringify(value).replace(/[^\x20-\x7e]/g, (character) =>
+    `\\u${character.charCodeAt(0).toString(16).padStart(4, "0")}`,
+  );
 }
 
 async function run() {
@@ -72,7 +73,11 @@ async function run() {
   if (values.json) {
     console.log(JSON.stringify(result));
   } else {
-    console.log(result.verdict + (result.shape ? ` (${result.shape})` : ""));
+    const shape = result.shape ? ` (${result.shape})` : "";
+    const trust = result.verdict === "failed" ? " [untrusted]" : "";
+    console.log(`${result.verdict}${shape}${trust}`);
+    console.log(`evidence_id: ${terminalJson(result.evidence_id)}`);
+    console.log(`evidence_hash: ${terminalJson(result.evidence_hash)}`);
     for (const [name, status] of Object.entries(result.checks)) console.log(`${name}: ${status}`);
   }
   return result.verdict === "verified" ? 0 : 1;

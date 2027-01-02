@@ -53,6 +53,41 @@ test("CLI verifies current and legacy evidence with network APIs blocked and JSO
   }
 });
 
+test("CLI text normalizes evidence identifiers for both signed shapes", (t) => {
+  for (const vector of vectors.filter(({ name, role }) => name === "positive" && role === "merchant")) {
+    const { argv } = command(t, vector);
+    const { evidence, shape } = vector;
+    const result = run(...argv);
+    assert.equal(result.status, 0, result.stderr);
+    const lines = result.stdout.split("\n");
+    assert.equal(lines[0], `verified (${shape})`);
+    assert.ok(lines.includes(`evidence_id: ${JSON.stringify(evidence.envelope.evidence_id ?? evidence.envelope.pack_id)}`));
+    assert.ok(lines.includes(`evidence_hash: ${JSON.stringify(evidence.evidence_hash ?? evidence.pack_hash)}`));
+    assert.doesNotMatch(result.stdout, /pack_(id|hash)|untrusted/);
+  }
+});
+
+test("CLI text escapes untrusted evidence identifiers and prints unavailable identifiers", (t) => {
+  const vector = structuredClone(vectors[0]);
+  vector.evidence.envelope.evidence_id = 'synthetic-"\\\n\u001b\u009b\u2028\u202e';
+  const { argv } = command(t, vector);
+  const result = run(...argv);
+  assert.equal(result.status, 1, result.stderr);
+  const lines = result.stdout.split("\n");
+  assert.match(lines[0], /failed.*untrusted/);
+  assert.ok(lines.includes(String.raw`evidence_id: "synthetic-\"\\\n\u001b\u009b\u2028\u202e"`));
+  assert.ok(lines.includes(`evidence_hash: ${JSON.stringify(vector.evidence.evidence_hash)}`));
+  assert.doesNotMatch(result.stdout, /[\u001b\u009b\u2028\u202e]/u);
+
+  writeFileSync(argv[0], "{}");
+  const invalid = run(...argv);
+  assert.equal(invalid.status, 1, invalid.stderr);
+  const invalidLines = invalid.stdout.split("\n");
+  assert.match(invalidLines[0], /failed.*untrusted/);
+  assert.ok(invalidLines.includes("evidence_id: null"));
+  assert.ok(invalidLines.includes("evidence_hash: null"));
+});
+
 test("CLI exits one for readable evidence that fails verification", async (t) => {
   const vector = vectors.find(({ name }) => name === "tampered_content");
   const { argv } = command(t, vector);
@@ -86,6 +121,49 @@ test("CLI exits two for usage errors and unreadable JSON with no raw input in di
     assert.equal(result.stdout, "");
     assert.ok(result.stderr.length > 0);
     assert.doesNotMatch(result.stderr, /sensitive-input|evidence\.json\.missing/);
+  }
+});
+
+test("CLI rejects duplicate JSON member names in each input, including escaped aliases", (t) => {
+  const { evidence, keys, options, proof, recipient } = syntheticProof();
+  const { argv, write } = command(t, { evidence, keys, recipient });
+  const proofFile = write("proof.json", proof);
+  const args = [...argv, "--case-id", options.case_id, "--head-event-hash", options.head_event_hash,
+    "--checkpoint-proof", proofFile, "--json"];
+  const replacements = [
+    [argv[0], evidence, '"envelope":', '"envelope":"sensitive-input",'],
+    [argv[0], evidence, '"reason_code":', String.raw`"reason\u005fcode":"sensitive-input",`],
+    [argv[2], keys, '"kid":', String.raw`"k\u0069d":"sensitive-input",`],
+    [proofFile, proof, '"leaf_index":', String.raw`"leaf_\u0069ndex":"sensitive-input",`],
+  ];
+  for (const [file, input, member, duplicate] of replacements) {
+    const original = JSON.stringify(input);
+    const ambiguous = original.replace(member, duplicate + member);
+    assert.notEqual(ambiguous, original);
+    assert.deepEqual(JSON.parse(ambiguous), input);
+    writeFileSync(file, ambiguous);
+    const result = run(...args);
+    writeFileSync(file, original);
+    assert.equal(result.status, 2, result.stderr);
+    assert.equal(result.stdout, "");
+    assert.equal(result.stderr, "Could not read or parse a local JSON input.\n");
+  }
+});
+
+test("CLI rejects invalid UTF-8 in each input without reflecting file contents", (t) => {
+  const { evidence, keys, options, proof, recipient } = syntheticProof();
+  const { argv, write } = command(t, { evidence, keys, recipient });
+  const proofFile = write("proof.json", proof);
+  const args = [...argv, "--case-id", options.case_id, "--head-event-hash", options.head_event_hash,
+    "--checkpoint-proof", proofFile, "--json"];
+  const malformed = Buffer.concat([Buffer.from('{"sensitive-input":"'), Buffer.of(0x80), Buffer.from('"}')]);
+  for (const [file, input] of [[argv[0], evidence], [argv[2], keys], [proofFile, proof]]) {
+    writeFileSync(file, malformed);
+    const result = run(...args);
+    writeFileSync(file, JSON.stringify(input));
+    assert.equal(result.status, 2, result.stderr);
+    assert.equal(result.stdout, "");
+    assert.equal(result.stderr, "Could not read or parse a local JSON input.\n");
   }
 });
 
